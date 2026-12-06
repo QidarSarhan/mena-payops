@@ -1,0 +1,14 @@
+{
+  "name": "mena-payops",
+  "description": "MENA PayOps: Paymob and Fawry webhook checks plus Arabic RTL lint",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "mena-payops",
+      "source": "./",
+      "description": "Paymob and Fawry webhook checks plus Arabic RTL lint"
+    }
+  ]
+}

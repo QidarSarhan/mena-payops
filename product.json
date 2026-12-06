@@ -1,0 +1,155 @@
+{
+  "name": "mena-payops",
+  "display_name": "MENA PayOps",
+  "short_description": "Paymob and Fawry webhook checks plus Arabic RTL lint",
+  "default_prompt": "Use $mena-payops to review this payment webhook handler.",
+  "allow_implicit_invocation": true,
+  "keywords": [
+    "payments",
+    "webhooks",
+    "paymob",
+    "fawry",
+    "hmac",
+    "idempotency",
+    "rtl",
+    "arabic"
+  ],
+  "repo": "QidarSarhan/mena-payops",
+  "facts": {
+    "scripts": {
+      "value": 4,
+      "label": "standard-library scripts"
+    },
+    "rtl_rules": {
+      "value": 13,
+      "label": "RTL lint rules"
+    },
+    "dependencies": {
+      "value": 0,
+      "label": "runtime dependencies"
+    }
+  },
+  "evidence": {
+  "paymob_signed_fields": {
+    "claim": "The local Paymob verifier signs exactly 20 fields in fixed lexicographic key-path order; other payload fields are outside this HMAC.",
+    "sources": [
+      "skills/mena-payops/references/paymob.md",
+      "skills/mena-payops/scripts/paymob_hmac.py",
+      "tests/test_paymob.py",
+      "tests/test_chaos.py"
+    ],
+    "field_order": [
+      "amount_cents",
+      "created_at",
+      "currency",
+      "error_occured",
+      "has_parent_transaction",
+      "id",
+      "integration_id",
+      "is_3d_secure",
+      "is_auth",
+      "is_capture",
+      "is_refunded",
+      "is_standalone_payment",
+      "is_voided",
+      "order.id",
+      "owner",
+      "pending",
+      "source_data.pan",
+      "source_data.sub_type",
+      "source_data.type",
+      "success"
+    ]
+  },
+  "fawry_amount_format": {
+    "claim": "The local Fawry verifier formats amounts as two-decimal strings and rejects values that would change when rounded. This is local implementation behavior, not official Fawry confirmation or a sandbox result.",
+    "sources": [
+      "skills/mena-payops/references/fawry.md",
+      "skills/mena-payops/scripts/fawry_signature.py",
+      "tests/test_fawry.py"
+    ]
+  },
+  "reference_checks": {
+    "claim": "Source tests cover Paymob, Fawry, ledger and RTL reference behavior. Chaos checks cover signed-field tampering, malformed signatures, unsigned extra fields, concurrent duplicates and refund-before-paid ordering; uppercase signature acceptance is checked separately in test_paymob.py. These files establish test scope, not a test run result or gateway validation.",
+    "sources": [
+      "tests/test_paymob.py",
+      "tests/test_fawry.py",
+      "tests/test_chaos.py",
+      "tests/test_rtl_lint.py"
+    ]
+  }
+},
+  "pipeline": [
+    {
+      "title": "Verify signature",
+      "detail": "Paymob HMAC-SHA512 or Fawry SHA-256, constant-time compare, fail closed."
+    },
+    {
+      "title": "Guard duplicate events",
+      "detail": "Paymob-oriented operation deduplication and state ranks; map Fawry states before use."
+    },
+    {
+      "title": "Apply safely",
+      "detail": "Reference SQLite state ranks and outbox; child capture does not promote its parent."
+    },
+    {
+      "title": "Lint checkout UI",
+      "detail": "Flag physical CSS and Tailwind that break right-to-left layouts."
+    }
+  ],
+  "limits": [
+    "Fawry V2 field order has one secondary source, no official confirmation or gateway sandbox test; confirm with your merchant documentation or pass --order.",
+    "The SQLite ledger is Paymob-oriented. Map Fawry states before use. Conflicting equal-rank updates are ignored as stale, and a child capture leaves its parent's state unchanged.",
+    "RTL regex lint can miss issues or flag intentional code and checks neither numerals nor dir/lang; Tailwind replacements need 3.3+.",
+    "No gateway calls or whole-flow audit. Gateway sandbox and installation claims are not independently verified; name availability has not been verified; avoid collisions with existing listings and do not overwrite an existing skill folder."
+  ],
+  "story": {
+    "problem": "Payment handlers need signature checks and duplicate-event guards; stale-event handling is a defensive design, not a verified Paymob or Fawry delivery guarantee.",
+    "gap": "Paymob publishes HMAC guidance and an official skill covering verification and idempotency; Hookdeck also provides verification code. This package combines local verifiers, a reference ledger and RTL lint.",
+    "solution": "mena-payops gives your agent 4 standard-library scripts: Paymob and Fawry signature verifiers, a reference ledger with an outbox, and 13 RTL lint rules.",
+    "value": [
+      {
+        "title": "Forged callbacks fail closed",
+        "detail": "Verifiers reject a missing secret, a missing required field or a malformed signature."
+      },
+      {
+        "title": "Reference duplicate-event guard",
+        "detail": "The Paymob-oriented reference ledger dedupes operations and ignores lower-rank updates and conflicting equal-rank updates as stale. Adapt state mappings for Fawry."
+      },
+      {
+        "title": "Physical RTL layout checks",
+        "detail": "13 regex rules flag selected physical CSS and Tailwind utilities; numerals and bidi need manual review."
+      }
+    ],
+    "motivation": "Money code earns trust one verified callback at a time."
+  },
+  "story_ar": {
+    "problem": "تحتاج معالجات الدفع إلى فحص التوقيع ومنع التكرار؛ التعامل مع الأحداث القديمة تصميم احترازي وليس ضمانًا موثّقًا لتسليم Paymob أو Fawry.",
+    "gap": "تنشر Paymob إرشادات HMAC ومهارة رسمية للتحقق ومنع التكرار، وتوفر Hookdeck شيفرة تحقق أيضًا. تجمع هذه الحزمة فاحصات محلية ودفترًا مرجعيًا وفحص RTL.",
+    "solution": "يوفر mena-payops لوكيلك 4 سكربتات تستخدم المكتبة القياسية: فاحصا توقيع Paymob وFawry، ودفتر مرجعي (ledger) مع صندوق صادر (outbox)، و13 قاعدة لفحص الواجهات من اليمين إلى اليسار (RTL).",
+    "value": [
+      {
+        "title": "الإشعار المزوّر يُرفض",
+        "detail": "يرفض الفاحص السر الناقص أو الحقل الإلزامي الناقص أو التوقيع المشوّه."
+      },
+      {
+        "title": "مرجع لمنع تكرار الأحداث",
+        "detail": "الدفتر المرجعي موجّه إلى Paymob؛ يمنع تكرار العمليات ويرفض الانتقال إلى حالة ذات رتبة أدنى أو حالة متعارضة ذات رتبة مساوية. يلزم تكييف حالات Fawry."
+      },
+      {
+        "title": "فحص خصائص الاتجاه الفيزيائية",
+        "detail": "13 قاعدة بتعبيرات نمطية ترصد خصائص CSS وأدوات Tailwind الفيزيائية المحددة؛ تحتاج الأرقام واتجاه النص المختلط إلى مراجعة يدوية."
+      }
+    ],
+    "motivation": "تكتسب شيفرة التعامل مع المال الثقة بالتحقق من كل إشعار على حدة."
+  },
+  "brand": {
+    "background": "#182a24",
+    "surface": "#083f33",
+    "primary": "#2bd576",
+    "text": "#fff7e4",
+    "muted": "#ede3c8",
+    "accent": "#2bd576",
+    "family_line": false
+  }
+}

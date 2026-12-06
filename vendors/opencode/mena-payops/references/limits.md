@@ -1,0 +1,12 @@
+# Known limits and verification scope
+
+Based on the supplied documentation review and local verification log dated 2026-11-14; this edit did not rerun tests.
+
+- **Gateway verification:** Paymob field order agrees with public documentation and local Python hmac calculations. No real Paymob/Fawry merchant payloads or sandbox accounts were tested. The unreproduced Paymob documentation sample is unresolved, not proof that the gateway agrees with the implementation (V1–V2; verification log §3).
+- **Fawry:** V2 field order and amount formatting have one reviewed secondary source, appssquare/payment-validator 1.1.0. No official notification documentation was reached. PARTIAL_REFUNDED and the 3DS returnUrl signing detail remain unverified. Confirm with merchant documentation and sandbox; --order can override field order (V10–V14; E12–E16).
+- **Ledger:** SQLite reference oriented to Paymob, not a production guarantee. Raw Fawry states such as PAID need mapping. Fixed ranks reject conflicting equal-rank states as stale; failed can advance to paid. Child capture is recorded but does not promote its authorized parent. Adapt database locking, mappings and reconciliation (V28; gap analysis §4).
+- **Delivery:** No provider-specific retry schedule or ordering guarantee was established. Duplicate and stale-event handling are defensive design recommendations (V15–V16; E9–E10).
+- **RTL:** 13 internal regex rules cover selected physical CSS/Tailwind patterns, not numerals, bidi isolation or missing dir/lang. They may flag intentional ltr:ml-4, JS objects or ordinary text, and miss shorthand margins, background-position and transform-origin. Suggestions need review; there is no autofix. Logical Tailwind replacements require 3.3+ (V20, V24, V32; gap analysis §4).
+- **Installation and platforms:** Some paths are vendor-documentation-only. Claims of real-tool installation/discovery were not independently repeated in the supplied evidence. Python 3.8/3.12/3.13 local tests are logged; Windows/macOS execution is not (V21, V30; verification log §3).
+- **Name availability:** Availability of mena-payops has not been verified. Avoid collisions with existing skill listings and do not overwrite an existing folder (V35; gap analysis §6).
+- **Scope:** No gateway calls, certified tax signing or whole-flow security audit. ETA credit/debit-note linkage was not verified. Follow current authority documentation and sandbox requirements (V33–V34).

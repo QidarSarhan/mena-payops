@@ -1,0 +1,5 @@
+docs/demo/checkout.html:1:18: ml-4 -> ms-4
+docs/demo/checkout.html:1:23: text-left -> text-start
+docs/demo/checkout.html:2:16: margin-right -> margin-inline-end
+docs/demo/checkout.html:2:35: float: left -> float: inline-start
+4 finding(s)

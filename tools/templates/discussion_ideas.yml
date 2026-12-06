@@ -1,0 +1,18 @@
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Half-formed ideas are welcome. Nobody is graded here.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like @@DISPLAY@@ to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Where did this hurt you?
+      description: A short story helps more than a spec.

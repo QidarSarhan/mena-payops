@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MENA PayOps: one source, ten AI tools</title>
+<desc id="d">skills/mena-payops is the single source. tools/build.py generates and checks one folder per AI tool.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1200" height="700" fill="#ffffff"/>
+<text x="40" y="56" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">One source, one folder per AI tool</text>
+<text x="40" y="86" font-size="17" font-weight="400" fill="#475569" text-anchor="start">Edit skills/mena-payops/ only. Everything else is generated and checked.</text>
+<rect x="40" y="130" width="330" height="250" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="60" y="166" font-size="19" font-weight="700" fill="#0f172a" text-anchor="start">Single source of truth</text>
+<text x="60" y="204" font-size="15" font-weight="400" fill="#475569" text-anchor="start">skills/mena-payops/SKILL.md</text>
+<text x="60" y="234" font-size="15" font-weight="400" fill="#475569" text-anchor="start">skills/mena-payops/scripts/</text>
+<text x="60" y="264" font-size="15" font-weight="400" fill="#475569" text-anchor="start">skills/mena-payops/references/</text>
+<text x="60" y="294" font-size="15" font-weight="400" fill="#475569" text-anchor="start">skills/mena-payops/examples/</text>
+<text x="60" y="324" font-size="15" font-weight="400" fill="#475569" text-anchor="start">product.json</text>
+<rect x="450" y="215" width="230" height="110" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="565" y="255" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">tools/build.py</text>
+<text x="565" y="283" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">generate, then --check</text>
+<text x="565" y="305" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">fails if any copy drifts</text>
+<line x1="372" y1="270" x2="446" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="682" y1="270" x2="746" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="420" width="640" height="150" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="60" y="454" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Also generated</text>
+<text x="60" y="484" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">.claude-plugin/ and gemini-extension.json</text>
+<text x="60" y="508" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">adapters/ (AGENTS.md snippet, chat prompt)</text>
+<text x="60" y="532" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">skills/mena-payops/agents/openai.yaml (Codex)</text>
+<text x="60" y="556" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">dist/ zips with SHA256SUMS, built reproducibly</text>
+<rect x="750" y="100" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="121" r="7" fill="#94a3b8"/>
+<text x="792" y="127" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude/</text>
+<text x="1146" y="127" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude.ai</text>
+<rect x="750" y="152" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="173" r="7" fill="#0b6e4f"/>
+<text x="792" y="179" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude-code/</text>
+<text x="1146" y="179" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude Code</text>
+<rect x="750" y="204" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="225" r="7" fill="#94a3b8"/>
+<text x="792" y="231" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/chatgpt/</text>
+<text x="1146" y="231" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">ChatGPT</text>
+<rect x="750" y="256" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="277" r="7" fill="#0b6e4f"/>
+<text x="792" y="283" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/codex/</text>
+<text x="1146" y="283" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenAI Codex</text>
+<rect x="750" y="308" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="329" r="7" fill="#94a3b8"/>
+<text x="792" y="335" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini/</text>
+<text x="1146" y="335" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini</text>
+<rect x="750" y="360" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="381" r="7" fill="#0b6e4f"/>
+<text x="792" y="387" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini-cli/</text>
+<text x="1146" y="387" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini CLI</text>
+<rect x="750" y="412" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="433" r="7" fill="#0b6e4f"/>
+<text x="792" y="439" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/opencode/</text>
+<text x="1146" y="439" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenCode</text>
+<rect x="750" y="464" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="485" r="7" fill="#0b6e4f"/>
+<text x="792" y="491" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/github-copilot/</text>
+<text x="1146" y="491" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">GitHub Copilot</text>
+<rect x="750" y="516" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="537" r="7" fill="#0b6e4f"/>
+<text x="792" y="543" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/skills-cli/</text>
+<text x="1146" y="543" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">skills CLI</text>
+<rect x="750" y="568" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="589" r="7" fill="#94a3b8"/>
+<text x="792" y="595" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/antigravity/</text>
+<text x="1146" y="595" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Google Antigravity</text>
+<circle cx="60" cy="620" r="7" fill="#0b6e4f"/>
+<text x="78" y="625" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">installed and listed by the real tool in our checks</text>
+<circle cx="60" cy="650" r="7" fill="#94a3b8"/>
+<text x="78" y="655" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">paths from the vendor's documentation, not run here</text>
+</svg>

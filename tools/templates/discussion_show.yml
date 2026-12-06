@@ -1,0 +1,12 @@
+title: "[Show] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what you built or caught with @@DISPLAY@@. Use fictional or anonymised examples; never paste secrets or customer data.
+  - type: textarea
+    id: story
+    attributes:
+      label: What happened?
+    validations:
+      required: true

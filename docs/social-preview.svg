@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MENA PayOps social preview</title>
+<desc id="d">Paymob and Fawry webhook checks plus Arabic RTL lint</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="640" fill="#0f172a"/>
+<rect x="64" y="96" width="96" height="8" rx="4" fill="#2bd576"/>
+<text x="64" y="210" font-size="92" font-weight="800" fill="#ffffff" text-anchor="start">MENA PayOps</text>
+<text x="64" y="286" font-size="34" font-weight="400" fill="#cbd5e1" text-anchor="start">Paymob and Fawry webhook checks plus Arabic</text>
+<text x="64" y="332" font-size="34" font-weight="400" fill="#cbd5e1" text-anchor="start">RTL lint</text>
+<text x="64" y="470" font-size="64" font-weight="800" fill="#2bd576" text-anchor="start">4</text>
+<text x="64" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">standard-library</text>
+<text x="64" y="533" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">scripts</text>
+<text x="444" y="470" font-size="64" font-weight="800" fill="#2bd576" text-anchor="start">13</text>
+<text x="444" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">RTL lint rules</text>
+<text x="824" y="470" font-size="64" font-weight="800" fill="#2bd576" text-anchor="start">0</text>
+<text x="824" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">runtime dependencies</text>
+<text x="64" y="596" font-size="20" font-weight="400" fill="#94a3b8" text-anchor="start">Agent skill for Claude Code · Codex · Gemini CLI · OpenCode · GitHub Copilot · Antigravity</text>
+</svg>

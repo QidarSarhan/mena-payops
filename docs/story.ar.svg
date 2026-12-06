@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MENA PayOps: من المشكلة إلى القيمة</title>
+<desc id="d">تحتاج معالجات الدفع إلى فحص التوقيع ومنع التكرار؛ التعامل مع الأحداث القديمة تصميم احترازي وليس ضمانًا موثّقًا لتسليم Paymob أو Fawry. تنشر Paymob إرشادات HMAC ومهارة رسمية للتحقق ومنع التكرار، وتوفر Hookdeck شيفرة تحقق أيضًا. تجمع هذه الحزمة فاحصات محلية ودفترًا مرجعيًا وفحص RTL. يوفر mena-payops لوكيلك 4 سكربتات تستخدم المكتبة القياسية: فاحصا توقيع Paymob وFawry، ودفتر مرجعي (ledger) مع صندوق صادر (outbox)، و13 قاعدة لفحص الواجهات من اليمين إلى اليسار (RTL).</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="1220" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start" direction="rtl">MENA PayOps</text>
+<text x="1220" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Paymob and Fawry webhook checks plus Arabic RTL lint</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">القيمة .4</text>
+<text x="313" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">الإشعار المزوّر يُرفض</text>
+<text x="313" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">يرفض الفاحص السر الناقص أو</text>
+<text x="313" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الحقل الإلزامي الناقص أو</text>
+<text x="313" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">التوقيع المشوّه.</text>
+<text x="313" y="344" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">مرجع لمنع تكرار الأحداث</text>
+<text x="313" y="369" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الدفتر المرجعي موجّه إلى</text>
+<text x="313" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Paymob؛ يمنع تكرار العمليات</text>
+<text x="313" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">ويرفض الانتقال إلى حالة ذات</text>
+<text x="313" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">رتبة أدنى أو حالة متعارضة ذات</text>
+<text x="313" y="450" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">رتبة مساوية. يلزم تكييف حالات</text>
+<text x="313" y="470" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Fawry.</text>
+<text x="313" y="505" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">فحص خصائص الاتجاه</text>
+<text x="313" y="528" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">الفيزيائية</text>
+<text x="313" y="553" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">13 قاعدة بتعبيرات نمطية ترصد</text>
+<text x="313" y="573" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">خصائص CSS وأدوات Tailwind</text>
+<text x="313" y="593" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الفيزيائية المحددة؛ تحتاج</text>
+<text x="313" y="613" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الأرقام واتجاه النص المختلط</text>
+<text x="313" y="634" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">إلى مراجعة يدوية.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">الحل .3</text>
+<text x="608" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يوفر mena-payops لوكيلك 4</text>
+<text x="608" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">سكربتات تستخدم المكتبة</text>
+<text x="608" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">القياسية: فاحصا توقيع</text>
+<text x="608" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">Paymob وFawry، ودفتر مرجعي</text>
+<text x="608" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">(ledger) مع صندوق صادر</text>
+<text x="608" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">(outbox)، و13 قاعدة لفحص</text>
+<text x="608" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الواجهات من اليمين إلى</text>
+<text x="608" y="417" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">اليسار (RTL).</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
+<text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تنشر Paymob إرشادات HMAC</text>
+<text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">ومهارة رسمية للتحقق ومنع</text>
+<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">التكرار، وتوفر Hookdeck</text>
+<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">شيفرة تحقق أيضًا. تجمع هذه</text>
+<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الحزمة فاحصات محلية</text>
+<text x="903" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">ودفترًا مرجعيًا وفحص RTL.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="1198" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start" direction="rtl">المشكلة .1</text>
+<text x="1198" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تحتاج معالجات الدفع إلى</text>
+<text x="1198" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">فحص التوقيع ومنع التكرار؛</text>
+<text x="1198" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">التعامل مع الأحداث القديمة</text>
+<text x="1198" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تصميم احترازي وليس ضمانًا</text>
+<text x="1198" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">موثّقًا لتسليم Paymob أو</text>
+<text x="1198" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">Fawry.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="1190" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start" direction="rtl">تكتسب شيفرة التعامل مع المال الثقة بالتحقق من كل إشعار على حدة.</text>
+</svg>

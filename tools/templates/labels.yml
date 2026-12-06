@@ -1,0 +1,38 @@
+# Label set for @@DISPLAY@@. Add them under Issues > Labels, or with a label-sync tool of your choice.
+# Colors are written without the #.
+- name: good first issue
+  color: 7057ff
+  description: Small and well described; a friendly place to start
+- name: help wanted
+  color: 008672
+  description: Extra hands welcome
+- name: bug
+  color: d73a4a
+  description: Something is wrong
+- name: enhancement
+  color: a2eeef
+  description: New rule, check or feature
+- name: documentation
+  color: 0075ca
+  description: Docs, examples or translations
+- name: translation
+  color: 5319e7
+  description: Arabic or other language wording
+- name: false positive
+  color: fbca04
+  description: A finding that should not have been reported
+- name: false negative
+  color: e99695
+  description: A real problem that was missed
+- name: tool adapter
+  color: 1d76db
+  description: Claude, Codex, Gemini, OpenCode, Copilot, Antigravity and friends
+- name: needs reproduction
+  color: d4c5f9
+  description: Waiting for a minimal example
+- name: question
+  color: d876e3
+  description: Usage question; Discussions may be a better home
+- name: wontfix
+  color: ffffff
+  description: Out of scope, with a reason given

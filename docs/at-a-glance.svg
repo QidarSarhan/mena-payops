@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 956" width="1280" height="956" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MENA PayOps at a glance</title>
+<desc id="d">Paymob and Fawry webhook checks plus Arabic RTL lint. Numbers: 4 standard-library scripts; 13 RTL lint rules; 0 runtime dependencies.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="956" fill="#182a24"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#fff7e4" text-anchor="start">MENA PayOps</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#ede3c8" text-anchor="start">Paymob and Fawry webhook checks plus Arabic RTL lint</text>
+<rect x="60" y="160" width="373" height="136" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#2bd576" text-anchor="start">4</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#ede3c8" text-anchor="start">standard-library scripts</text>
+<rect x="453" y="160" width="373" height="136" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<text x="477" y="232" font-size="60" font-weight="800" fill="#2bd576" text-anchor="start">13</text>
+<text x="477" y="262" font-size="16.5" font-weight="500" fill="#ede3c8" text-anchor="start">RTL lint rules</text>
+<rect x="847" y="160" width="373" height="136" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<text x="871" y="232" font-size="60" font-weight="800" fill="#2bd576" text-anchor="start">0</text>
+<text x="871" y="262" font-size="16.5" font-weight="500" fill="#ede3c8" text-anchor="start">runtime dependencies</text>
+<text x="60" y="348" font-size="24" font-weight="700" fill="#fff7e4" text-anchor="start">How it works</text>
+<rect x="60" y="370" width="276" height="189" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<circle cx="88" cy="402" r="15" fill="#2bd576"/>
+<text x="88" y="408" font-size="16" font-weight="700" fill="#182a24" text-anchor="middle">1</text>
+<text x="112" y="408" font-size="18.5" font-weight="700" fill="#fff7e4" text-anchor="start">Verify signature</text>
+<text x="80" y="454" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">Paymob HMAC-SHA512 or Fawry</text>
+<text x="80" y="474" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">SHA-256, constant-time</text>
+<text x="80" y="494" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">compare, fail closed.</text>
+<rect x="354" y="370" width="276" height="189" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<circle cx="382" cy="402" r="15" fill="#2bd576"/>
+<text x="382" y="408" font-size="16" font-weight="700" fill="#182a24" text-anchor="middle">2</text>
+<text x="406" y="408" font-size="18.5" font-weight="700" fill="#fff7e4" text-anchor="start">Guard duplicate</text>
+<text x="406" y="433" font-size="18.5" font-weight="700" fill="#fff7e4" text-anchor="start">events</text>
+<text x="374" y="466" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">Paymob-oriented operation</text>
+<text x="374" y="486" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">deduplication and state</text>
+<text x="374" y="506" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">ranks; map Fawry states</text>
+<text x="374" y="527" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">before use.</text>
+<rect x="649" y="370" width="276" height="189" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<circle cx="677" cy="402" r="15" fill="#2bd576"/>
+<text x="677" y="408" font-size="16" font-weight="700" fill="#182a24" text-anchor="middle">3</text>
+<text x="701" y="408" font-size="18.5" font-weight="700" fill="#fff7e4" text-anchor="start">Apply safely</text>
+<text x="669" y="454" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">Reference SQLite state ranks</text>
+<text x="669" y="474" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">and outbox; child capture</text>
+<text x="669" y="494" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">does not promote its parent.</text>
+<rect x="944" y="370" width="276" height="189" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
+<circle cx="972" cy="402" r="15" fill="#2bd576"/>
+<text x="972" y="408" font-size="16" font-weight="700" fill="#182a24" text-anchor="middle">4</text>
+<text x="996" y="408" font-size="18.5" font-weight="700" fill="#fff7e4" text-anchor="start">Lint checkout UI</text>
+<text x="964" y="454" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">Flag physical CSS and</text>
+<text x="964" y="474" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">Tailwind that break right-</text>
+<text x="964" y="494" font-size="15" font-weight="400" fill="#ede3c8" text-anchor="start">to-left layouts.</text>
+<text x="60" y="609" font-size="22" font-weight="700" fill="#fff7e4" text-anchor="start">What it does not do</text>
+<text x="84" y="641" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">Fawry V2 field order has one secondary source, no official confirmation or gateway sandbox test; confirm with</text>
+<text x="84" y="663" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">your merchant documentation or pass --order.</text>
+<circle cx="68" cy="636" r="4" fill="#2bd576"/>
+<text x="84" y="690" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">The SQLite ledger is Paymob-oriented. Map Fawry states before use. Conflicting equal-rank updates are ignored as</text>
+<text x="84" y="712" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">stale, and a child capture leaves its parent's state unchanged.</text>
+<circle cx="68" cy="685" r="4" fill="#2bd576"/>
+<text x="84" y="739" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">RTL regex lint can miss issues or flag intentional code and checks neither numerals nor dir/lang; Tailwind</text>
+<text x="84" y="761" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">replacements need 3.3+.</text>
+<circle cx="68" cy="734" r="4" fill="#2bd576"/>
+<text x="84" y="789" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">No gateway calls or whole-flow audit. Gateway sandbox and installation claims are not independently verified;</text>
+<text x="84" y="810" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">name availability has not been verified; avoid collisions with existing listings and do not overwrite an</text>
+<text x="84" y="832" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">existing skill folder.</text>
+<circle cx="68" cy="784" r="4" fill="#2bd576"/>
+<text x="60" y="891" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
+<text x="60" y="909" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="932" font-size="13" font-weight="600" fill="#fff7e4" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+</svg>

@@ -1,0 +1,40 @@
+name: Bug report
+description: Something produced a wrong result, crashed, or would not install
+labels: [bug]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: AI tool
+      options: [Claude Code, Claude.ai, Codex, Gemini CLI, Gemini web, OpenCode, GitHub Copilot, Antigravity, ChatGPT, skills CLI, Other]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Operating system and Python version
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran or asked
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened (paste the exact output)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Do not paste secrets, real customer data or production credentials.

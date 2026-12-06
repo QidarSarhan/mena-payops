@@ -1,0 +1,5 @@
+# Generated files are checked byte-for-byte; keep LF everywhere
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.ico binary
