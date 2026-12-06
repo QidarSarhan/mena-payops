@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>MENA PayOps · Webhook Triage</title>
+<link rel="canonical" href="https://qidarsarhan.github.io/mena-payops/play/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/mena-payops/play/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/mena-payops/play/">
+<meta property="og:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
+<style>
+:root{
+  --bg:#06201a; --ink:#e8efe8; --gold:#b8893a; --goldL:#e2c27a;
+  --green:#14946e; --greenL:#2ec48a; --danger:#e5484d; --brass:#c9a84c;
+  --card:#0a2e22; --rule:#1a4a3a; --lattice:#123d2d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(960px,100%);padding:12px}
+h1{
+  font-size:1.15rem;margin:0 0 6px;letter-spacing:.08em;text-transform:uppercase;
+  font-family:Georgia,'Times New Roman',serif;color:var(--goldL);text-shadow:0 0 8px rgba(184,137,58,.4)
+}
+.hud{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.hud span b{color:var(--goldL)}
+canvas{
+  width:100%;height:auto;aspect-ratio:16/9;background:var(--card);
+  border:2px solid var(--brass);border-radius:10px;display:block;touch-action:manipulation;
+  box-shadow:0 0 0 1px var(--lattice),0 12px 32px rgba(0,0,0,.5),inset 0 0 0 1px var(--rule)
+}
+.bar{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+button{
+  font:inherit;font-weight:700;padding:.7rem 1.1rem;border-radius:10px;
+  border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer;min-height:44px;
+  transition:background .15s,color .15s,box-shadow .15s
+}
+button:hover{background:rgba(184,137,58,.15)}
+button:focus-visible{outline:3px solid var(--goldL);outline-offset:3px}
+#sw1{color:var(--gold)} #sw2{color:var(--greenL)} #sw3{color:var(--goldL)} #start{color:var(--goldL)}
+#pause{color:var(--ink)} #snd{color:var(--ink)}
+.note{font-size:.85rem;opacity:.85;margin-top:8px;line-height:1.6}
+#live{position:absolute;left:-9999px}
+
+/* Lattice background pattern on body */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:-1;
+  background-image:
+    linear-gradient(var(--lattice) 1px,transparent 1px),
+    linear-gradient(90deg,var(--lattice) 1px,transparent 1px);
+  background-size:40px 40px
+}
+/* Ledger rules on canvas area */
+main::before{
+  content:"";position:absolute;inset:12px;border-radius:10px;pointer-events:none;
+  background:repeating-linear-gradient(var(--rule),var(--rule) 1px,transparent 1px,transparent 28px);
+  opacity:.08;z-index:1
+}
+</style>
+</head>
+<body>
+<main>
+<h1>MENA PayOps · Webhook Triage</h1>
+<div class="hud" aria-hidden="true">
+  <span>Score <b id="sc">0</b></span>
+  <span>Combo <b id="cb">x1</b></span>
+  <span>Wave <b id="wv">1</b></span>
+  <span>Imbalances <b id="hp">3</b></span>
+</div>
+<canvas id="c" width="960" height="540" role="img" aria-label="Game area: webhook envelopes travel down conveyor tracks through three junction switches. Route each envelope to the correct bin: ACCEPT, REJECT, DEDUPE, or INQUIRY."></canvas>
+<div class="bar">
+  <button id="start">Start (Enter)</button>
+  <button id="sw1" aria-label="Switch 1: routes to ACCEPT or REJECT">Switch 1 (1)</button>
+  <button id="sw2" aria-label="Switch 2: routes to REJECT or DEDUPE">Switch 2 (2)</button>
+  <button id="sw3" aria-label="Switch 3: routes to DEDUPE or INQUIRY">Switch 3 (3)</button>
+  <button id="pause">Pause (P)</button>
+  <button id="snd" aria-pressed="true">Sound: on (M)</button>
+</div>
+<p class="note">
+  Envelopes carry webhook payload tags. Toggle switches to route: valid signature → ACCEPT, bad signature → REJECT, duplicate txn id → DEDUPE, out-of-order status → INQUIRY.
+  Misroutes cause ledger imbalance. Three imbalances ends the shift.
+  Sound effects only, no music. Simulated training exercise, not a real scan result. No tracking; nothing leaves this page.
+</p>
+<div id="live" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+'use strict';
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const W=960, H=540;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== COLOR PALETTE =====
+const C={
+  bg:'#06201a', ink:'#e8efe8', gold:'#b8893a', goldL:'#e2c27a',
+  green:'#14946e', greenL:'#2ec48a', danger:'#e5484d', brass:'#c9a84c',
+  card:'#0a2e22', rule:'#1a4a3a', lattice:'#123d2d',
+  accept:'#14946e', reject:'#e5484d', dupe:'#b8893a', inquiry:'#e2c27a',
+  brassDim:'#8a722e', brassBright:'#f0d88a', dark:'#041510', darkMid:'#0a2e22'
+};
+
+// ===== ENVELOPE TYPES =====
+const ENVELOPE_TYPES=[
+  {id:'valid', label:'VALID SIG', bin:'accept', color:C.accept, desc:'Valid HMAC signature', icon:'✓'},
+  {id:'bad', label:'BAD SIG', bin:'reject', color:C.reject, desc:'Invalid HMAC signature', icon:'✗'},
+  {id:'dupe', label:'DUPE TXN', bin:'dupe', color:C.dupe, desc:'Duplicate transaction ID', icon:'⟳'},
+  {id:'ooo', label:'OUT-OF-ORDER', bin:'inquiry', color:C.inquiry, desc:'Out-of-order status', icon:'⇅'}
+];
+const BINS=['accept','reject','dupe','inquiry'];
+const BIN_LABELS={accept:'ACCEPT', reject:'REJECT', dupe:'DEDUPE', inquiry:'INQUIRY'};
+const BIN_COLORS={accept:C.accept, reject:C.reject, dupe:C.dupe, inquiry:C.inquiry};
+const BIN_ICONS={accept:'✓', reject:'✗', dupe:'⟳', inquiry:'?'};
+
+// ===== SWITCH CONFIGURATION =====
+const SWITCHES=[
+  {id:0, bins:['accept','reject'], x:0.22, key:'1', color:C.gold, label:'SIG CHECK'},
+  {id:1, bins:['reject','dupe'], x:0.50, key:'2', color:C.greenL, label:'DEDUPE'},
+  {id:2, bins:['dupe','inquiry'], x:0.78, key:'3', color:C.goldL, label:'SEQUENCE'}
+];
+
+// ===== GAME STATE =====
+let S=null, last=0, running=false, paused=false, snd=true, ac=null;
+let shake=0, flash=0, flashC='229,72,77';
+let parts=[], pops=[], rings=[], banner=null, sparks=[];
+let streams=[], switchStates=[0,0,0];
+let bgStars=[], scanlines=null;
+
+// ===== AUDIO =====
+function A(){ if(!snd)return null; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function noise(dur,type,f0,f1,vol,pow){
+  const a=A(); if(!a)return;
+  const n=a.sampleRate*dur|0, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,pow||2);
+  const src=a.createBufferSource(), f=a.createBiquadFilter(), v=a.createGain();
+  f.type=type; f.frequency.setValueAtTime(f0,a.currentTime); f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),a.currentTime+dur);
+  v.gain.value=vol; src.buffer=b; src.connect(f); f.connect(v); v.connect(a.destination); src.start();
+}
+function thump(f0,f1,dur,vol){
+  const a=A(); if(!a)return;
+  const o=a.createOscillator(), v=a.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(f0,a.currentTime); o.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+  v.gain.setValueAtTime(vol,a.currentTime); v.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);
+  o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime+dur);
+}
+function tone(k){
+  if(k==='route'){noise(.08,'highpass',4000,2000,.12,3); thump(220,110,.1,.25)}
+  else if(k==='correct'){noise(.1,'bandpass',1500,4000,.18,2); thump(330,660,.12,.35); thump(440,880,.08,.2)}
+  else if(k==='wrong'){noise(.3,'lowpass',1000,100,.35,1.5); thump(120,50,.25,.5)}
+  else if(k==='wave'){noise(.4,'bandpass',400,3000,.15,.8); thump(220,440,.2,.2)}
+  else if(k==='over'){noise(1.2,'lowpass',500,30,.45,1); thump(80,30,.9,.6)}
+  else if(k==='start'){noise(.25,'bandpass',500,2500,.15,1.5); thump(160,320,.15,.3)}
+  else if(k==='switch'){noise(.05,'highpass',6000,1500,.08,3); thump(200,100,.06,.2)}
+  else if(k==='spawn'){noise(.06,'bandpass',2000,500,.06,2)}
+}
+
+// ===== HELPERS =====
+function live(m){document.getElementById('live').textContent=m}
+function hud(){
+  document.getElementById('sc').textContent=S.score;
+  document.getElementById('cb').textContent='x'+S.combo;
+  document.getElementById('wv').textContent=S.wave;
+  document.getElementById('hp').textContent=S.hp;
+}
+function randChoice(arr){return arr[(Math.random()*arr.length)|0]}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function lerp(a,b,t){return a+(b-a)*t}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+
+// ===== PARTICLES & EFFECTS =====
+function burst(x,y,col,n,shard=false){
+  if(RM)return;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.283, s=60+Math.random()*180;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:.6+Math.random()*.4,m:1,c:col,sh:shard?1:0,rot:Math.random()*6,vr:(Math.random()-.5)*10,sz:2+Math.random()*3});
+  }
+}
+function shatter(x,y,w,col){
+  if(RM)return;
+  for(let i=0;i<20;i++){
+    parts.push({x:x-w/2+Math.random()*w,y:y+(Math.random()-.5)*20,vx:(Math.random()-.5)*250,vy:-80-Math.random()*180,l:.9,m:.9,c:col,sh:1,rot:Math.random()*6,vr:(Math.random()-.5)*14,sz:4+Math.random()*4});
+  }
+}
+function spark(x,y,col){
+  if(RM)return;
+  sparks.push({x,y,vx:(Math.random()-.5)*120,vy:-40-Math.random()*80,l:.3,m:.3,c:col});
+}
+function pop(x,y,t,c,big=false){
+  pops.push({x,y,t,c,l:1,big,vy:big?-30:-20});
+}
+function ring(c,big){
+  rings.push({r:8,c,l:1,big});
+}
+
+// ===== BACKGROUND INIT =====
+function initBG(){
+  bgStars=[];
+  for(let i=0;i<120;i++){
+    bgStars.push({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.5,a:.1+Math.random()*.4,sp:.02+Math.random()*.05});
+  }
+  scanlines=g.createPattern((()=>{
+    const c=document.createElement('canvas'); c.width=2; c.height=4;
+    const x=c.getContext('2d'); x.fillStyle='rgba(184,137,58,.03)'; x.fillRect(0,0,2,2);
+    return c;
+  })(),'repeat');
+}
+
+// ===== GAME LOGIC =====
+function reset(){
+  S={score:0,combo:1,hp:3,wave:1,spawn:0,list:[],t:0,hits:0,miss:0,nextSwitchTime:0,totalRouted:0};
+  parts=[]; pops=[]; rings=[]; sparks=[]; banner=null; shake=0; flash=0;
+  switchStates=[0,0,0];
+  streams=[];
+  for(let si=0;si<25;si++)streams.push({x:si*40+20,y:Math.random()*H,v:15+Math.random()*40,chars:'▣▤▥▦▧▨▩'.split(''),ci:0});
+  initBG();
+}
+function spawn(){
+  const type=randChoice(ENVELOPE_TYPES);
+  let track;
+  if(type.bin==='accept') track=0;
+  else if(type.bin==='reject') track=randChoice([0,1]);
+  else if(type.bin==='dupe') track=randChoice([1,2]);
+  else track=2;
+  
+  S.list.push({
+    type, track, x:-80, y:-50, v:70+S.wave*12, w:76, h:48,
+    atSwitch:[false,false,false], switched:[false,false,false],
+    done:false, scored:false, rot:0, scale:1, glow:0,
+    payload:{id:Math.random().toString(36).substr(2,8).toUpperCase(), sig:type.id==='valid'}
+  });
+  tone('spawn');
+}
+function getSwitchX(i){return W*SWITCHES[i].x}
+function getTrackY(track){return 70+track*145}
+function getBinX(bin){
+  const idx=BINS.indexOf(bin);
+  return 60+idx*225;
+}
+function toggleSwitch(i){
+  if(!running||paused)return;
+  switchStates[i]=1-switchStates[i];
+  tone('switch');
+  const sw=SWITCHES[i];
+  live(`Switch ${i+1} → ${BIN_LABELS[sw.bins[switchStates[i]]]}`);
+  // Visual spark at switch
+  const sx=getSwitchX(i);
+  spark(sx,150,sw.color);
+}
+function act(switchIdx){
+  if(switchIdx>=0&&switchIdx<3)toggleSwitch(switchIdx);
+}
+function checkRouting(env){
+  if(env.y > H-110 && !env.scored){
+    env.scored=true;
+    S.totalRouted++;
+    
+    // Determine final bin by checking switch states for switches the envelope passed through
+    let landedBin = env.type.bin; // default to correct bin
+    let finalTrack = env.track;
+    
+    // Track which bins each switch would route to
+    const switchTargets = [
+      SWITCHES[0].bins[switchStates[0]], // switch 0: accept/reject
+      SWITCHES[1].bins[switchStates[1]], // switch 1: reject/dupe
+      SWITCHES[2].bins[switchStates[2]]  // switch 2: dupe/inquiry
+    ];
+    
+    // Apply switch effects in order
+    // Switch 0 affects track 0 envelopes (can move to track 1)
+    if(env.switched[0]){
+      if(switchTargets[0] === 'accept') finalTrack = 0;
+      else if(switchTargets[0] === 'reject') finalTrack = 1;
+    }
+    // Switch 1 affects track 1 envelopes (can move to track 0 or 2)
+    if(env.switched[1]){
+      if(switchTargets[1] === 'reject') finalTrack = 1;
+      else if(switchTargets[1] === 'dupe') finalTrack = 2;
+    }
+    // Switch 2 affects track 2 envelopes (dupe vs inquiry - same track, different bin)
+    if(env.switched[2]){
+      if(switchTargets[2] === 'dupe') finalTrack = 2;
+      else if(switchTargets[2] === 'inquiry') finalTrack = 2; // same visual track
+    }
+    
+    // Determine landed bin from final track AND switch 2 state for track 2
+    if(finalTrack === 0) landedBin = 'accept';
+    else if(finalTrack === 1) landedBin = 'reject';
+    else if(finalTrack === 2) {
+      // Track 2 can be dupe or inquiry depending on switch 2
+      if(env.switched[2]) {
+        landedBin = switchTargets[2]; // 'dupe' or 'inquiry'
+      } else {
+        // If envelope didn't hit switch 2, it stays as its original type
+        // But if it started as inquiry type, it should land in inquiry
+        landedBin = (env.type.bin === 'inquiry') ? 'inquiry' : 'dupe';
+      }
+    }
+    
+    const correct = landedBin === env.type.bin;
+    
+    if(correct){
+      S.hits++; 
+      S.combo = Math.min(10, 1 + Math.floor(S.hits / 3));
+      const pts = 10 * S.combo; 
+      S.score += pts;
+      burst(W/2, env.y, C.greenL, 18); ring(C.greenL, 0);
+      pop(W/2, env.y - 20, `+${pts}`, C.greenL, true);
+      tone('correct');
+      live(`Routed to ${BIN_LABELS[landedBin]} ✓  +${pts}`);
+      if(S.wave < 12 && S.hits >= S.wave * 4){
+        S.wave++; banner = {t: `WAVE ${S.wave}`, l: 2}; tone('wave'); ring(C.goldL, 1);
+      }
+    }else{
+      S.miss++; S.combo = 1; S.hp--; flash = 1; flashC = '229,72,77'; shake = RM ? 0 : 22;
+      burst(W/2, env.y, C.danger, 35); ring(C.danger, 1);
+      shatter(W/2, env.y, 120, C.danger);
+      pop(W/2, env.y - 20, `MISROUTE → ${BIN_LABELS[landedBin]}`, C.danger);
+      tone('wrong');
+      live(`Imbalance! Expected ${BIN_LABELS[env.type.bin]}, got ${BIN_LABELS[landedBin]}`);
+      if(S.hp <= 0) end();
+    }
+    hud();
+  }
+}
+function end(){
+  running = false; tone('over');
+  const acc = S.totalRouted ? Math.round(100 * S.hits / S.totalRouted) : 0;
+  const grade = acc >= 95 ? 'A+' : acc >= 85 ? 'A' : acc >= 70 ? 'B' : acc >= 55 ? 'C' : 'D';
+  S.over = {acc, grade, total: S.totalRouted, correct: S.hits};
+  live(`Shift ended. Score ${S.score}, accuracy ${acc}%, grade ${grade}`);
+}
+
+// ===== MAIN LOOP =====
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+  if(paused) return;
+  
+  if(running){
+    S.t += dt; S.spawn -= dt;
+    const spawnRate = Math.max(.35, 1.5 - S.wave * .09);
+    if(S.spawn <= 0){ spawn(); S.spawn = spawnRate; }
+    if(S.wave > 4 && Math.random() < dt * S.wave * .12){ spawn(); }
+    
+    // Update envelopes
+    for(let i = S.list.length - 1; i >= 0; i--){
+      const env = S.list[i];
+      env.y += env.v * dt;
+      env.v += dt * 8; // slight acceleration
+      
+      // Smooth track following
+      const targetX = 100 + env.track * (env.track === 2 ? 324 : 270);
+      env.x += (targetX - env.x) * dt * 10;
+      
+      // Subtle rotation based on horizontal movement
+      env.rot = clamp((targetX - env.x) * -.001, -.08, .08);
+      env.scale = lerp(env.scale, 1, dt * 8);
+      env.glow = lerp(env.glow, 0, dt * 5);
+      
+      // Check switch crossings
+      for(let si = 0; si < 3; si++){
+        const sx = getSwitchX(si);
+        if(!env.atSwitch[si] && env.x + env.w/2 >= sx - 40 && env.x + env.w/2 <= sx + 40){
+          env.atSwitch[si] = true;
+          const sw = SWITCHES[si];
+          const affects = (env.track === 0 && si === 0) || 
+                          (env.track === 1 && (si === 0 || si === 1)) ||
+                          (env.track === 2 && (si === 1 || si === 2));
+          if(affects){
+            env.switched[si] = true;
+            env.glow = 1;
+            env.scale = 1.15;
+            burst(sx, env.y + env.h/2, sw.color, 10);
+            tone('route');
+          }
+        }
+      }
+      
+      checkRouting(env);
+      
+      if(env.y > H + 80){ S.list.splice(i, 1); }
+    }
+  }
+  
+  // Update background stars
+  if(!RM){
+    bgStars.forEach(s => {s.y = (s.y + s.sp * 60 * dt) % (H + 20); s.a = .1 + .3 * Math.sin(S.t * 2 + s.x * .01)});
+    streams.forEach(s => {s.y = (s.y + s.v * dt) % (H + 60); s.ci = (s.ci + dt * 3) % s.chars.length});
+  }
+  
+  draw(dt);
+}
+
+// ===== RENDERING =====
+function draw(dt){
+  g.save(); g.clearRect(0, 0, W, H);
+  if(shake > 0 && !RM){ g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .88; if(shake < .5) shake = 0 }
+  
+  // Background gradient
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, C.dark); gr.addColorStop(.4, C.darkMid); gr.addColorStop(1, '#0c3320');
+  g.fillStyle = gr; g.fillRect(-20, -20, W + 40, H + 40);
+  
+  // Scanlines
+  if(scanlines){ g.fillStyle = scanlines; g.fillRect(0, 0, W, H) }
+  
+  // Lattice pattern
+  g.strokeStyle = C.lattice; g.lineWidth = 1; g.globalAlpha = .1;
+  const step = 40;
+  for(let x = 0; x <= W; x += step){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke() }
+  for(let y = 0; y <= H; y += step){ g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke() }
+  g.globalAlpha = 1;
+  
+  // Background stars
+  bgStars.forEach(s => {
+    g.globalAlpha = s.a; g.fillStyle = C.goldL;
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+  }); g.globalAlpha = 1;
+  
+  // Falling character streams
+  g.font = '13px ui-monospace,monospace'; g.textAlign = 'left';
+  streams.forEach(s => {
+    g.fillStyle = C.goldL; g.globalAlpha = .15;
+    for(let k = 0; k < 5; k++){
+      g.globalAlpha = .12 - k * .02;
+      g.fillText(s.chars[(s.ci + k) | 0 % s.chars.length], s.x, s.y - k * 20);
+    }
+    g.globalAlpha = 1;
+  });
+  
+  // Conveyor tracks (3 lanes)
+  for(let t = 0; t < 3; t++){
+    const ty = getTrackY(t);
+    const trackH = 110;
+    
+    // Track bed gradient
+    const tgr = g.createLinearGradient(0, ty, 0, ty + trackH);
+    tgr.addColorStop(0, 'rgba(20,148,110,.06)'); tgr.addColorStop(.5, 'rgba(10,46,34,.95)'); tgr.addColorStop(1, 'rgba(20,148,110,.06)');
+    g.fillStyle = tgr; g.fillRect(30, ty, W - 60, trackH);
+    
+    // Track rails with brass glow
+    g.strokeStyle = C.brass; g.lineWidth = 4; g.globalAlpha = .7;
+    g.shadowColor = C.brass; g.shadowBlur = 8; g.shadowOffsetY = 4;
+    g.beginPath(); g.moveTo(30, ty); g.lineTo(W - 30, ty); g.stroke();
+    g.beginPath(); g.moveTo(30, ty + trackH); g.lineTo(W - 30, ty + trackH); g.stroke();
+    g.shadowBlur = 0; g.shadowOffsetY = 0; g.globalAlpha = 1;
+    
+    // Inner rail highlights
+    g.strokeStyle = C.brassBright; g.lineWidth = 1; g.globalAlpha = .5;
+    g.beginPath(); g.moveTo(30, ty + 2); g.lineTo(W - 30, ty + 2); g.stroke();
+    g.beginPath(); g.moveTo(30, ty + trackH - 2); g.lineTo(W - 30, ty + trackH - 2); g.stroke();
+    g.globalAlpha = 1;
+    
+    // Track label
+    g.fillStyle = C.gold; g.font = '700 10px system-ui'; g.textAlign = 'left';
+    g.fillText(['TRACK α  •  SIGNATURE', 'TRACK β  •  DEDUPLICATION', 'TRACK γ  •  SEQUENCE'][t], 40, ty - 10);
+  }
+  
+  // Draw switches (junctions)
+  SWITCHES.forEach((sw, si) => {
+    const sx = getSwitchX(si);
+    const active = switchStates[si];
+    const targetBin = sw.bins[active];
+    const col = BIN_COLORS[targetBin];
+    const swY = 145;
+    
+    // Switch housing with depth
+    const hgr = g.createLinearGradient(sx - 55, 50, sx + 55, 250);
+    hgr.addColorStop(0, '#103020'); hgr.addColorStop(.5, '#0a2518'); hgr.addColorStop(1, '#081e14');
+    g.fillStyle = hgr; g.strokeStyle = C.brass; g.lineWidth = 2;
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
+    roundRect(g, sx - 55, 50, 110, 210, 10); g.fill(); g.stroke();
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    
+    // Brass fittings
+    g.fillStyle = C.brass; g.globalAlpha = .9;
+    [70, 115, 160, 205].forEach(y => {
+      g.beginPath(); g.arc(sx, y, 5, 0, 6.283); g.fill();
+      g.fillStyle = C.brassBright; g.beginPath(); g.arc(sx - 1, y - 1, 2, 0, 6.283); g.fill();
+      g.fillStyle = C.brass;
+    });
+    g.globalAlpha = 1;
+    
+    // Switch lever with animation
+    const leverAngle = active ? -.7 : .7;
+    const leverX = sx + Math.sin(leverAngle) * 2;
+    g.save(); g.translate(leverX, swY + 5);
+    g.rotate(leverAngle);
+    
+    // Lever shadow
+    g.fillStyle = 'rgba(0,0,0,.5)'; g.globalAlpha = .5;
+    roundRect(g, -6, -48, 12, 96, 3); g.fill(); g.globalAlpha = 1;
+    
+    // Lever body
+    const lgr = g.createLinearGradient(-8, 0, 8, 0);
+    lgr.addColorStop(0, '#1a3d2d'); lgr.addColorStop(.5, '#22553a'); lgr.addColorStop(1, '#1a3d2d');
+    g.fillStyle = lgr; g.strokeStyle = C.goldL; g.lineWidth = 2;
+    roundRect(g, -8, -50, 16, 100, 4); g.fill(); g.stroke();
+    
+    // Lever grip
+    g.fillStyle = '#0d251a'; roundRect(g, -6, -30, 12, 20, 3); g.fill();
+    g.strokeStyle = C.brass; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-4, -25); g.lineTo(4, -25); g.stroke();
+    g.beginPath(); g.moveTo(-4, -15); g.lineTo(4, -15); g.stroke();
+    
+    // Knob
+    const kgr = g.createRadialGradient(-1, -57, 0, -1, -57, 12);
+    kgr.addColorStop(0, C.brassBright); kgr.addColorStop(.5, C.goldL); kgr.addColorStop(1, C.brassDim);
+    g.fillStyle = kgr; g.strokeStyle = C.brassDim; g.lineWidth = 2;
+    g.beginPath(); g.arc(0, -55, 12, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = C.brassDim; g.beginPath(); g.arc(0, -55, 5, 0, 6.283); g.fill();
+    
+    g.restore();
+    
+    // Labels
+    g.fillStyle = C.ink; g.font = '600 10px system-ui'; g.textAlign = 'center';
+    g.fillText(sw.label, sx, 42);
+    g.fillStyle = col; g.font = '700 14px system-ui';
+    g.fillText(BIN_LABELS[targetBin], sx, 270);
+    g.fillStyle = C.gold; g.font = '10px system-ui';
+    g.fillText(`[${sw.key}]`, sx, 288);
+    
+    // Active indicator pulse
+    if(!RM && active){
+      const pulse = .5 + .5 * Math.sin(S.t * 6 + si);
+      g.strokeStyle = col; g.lineWidth = 2; g.globalAlpha = pulse * .6;
+      g.beginPath(); g.ellipse(sx, swY, 30 + 5 * pulse, 20 + 3 * pulse, 0, 0, 6.283); g.stroke();
+      g.globalAlpha = 1;
+    }
+    
+    // Connection lines to bins
+    g.strokeStyle = col + '60'; g.lineWidth = 2; g.setLineDash([8, 6]); g.globalAlpha = .5;
+    const binX = getBinX(targetBin) + 112;
+    g.beginPath(); g.moveTo(sx, 280); g.quadraticCurveTo(sx, 350, binX, 350); g.stroke();
+    g.setLineDash([]); g.globalAlpha = 1;
+  });
+  
+  // Draw bins at bottom
+  const binY = H - 90, binW = 190, binH = 70;
+  BINS.forEach((bin, bi) => {
+    const bx = getBinX(bin);
+    const col = BIN_COLORS[bin];
+    
+    // Bin shadow
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.globalAlpha = .5;
+    roundRect(g, bx + 4, binY + 4, binW, binH, 12); g.fill(); g.globalAlpha = 1;
+    
+    // Bin body with gradient
+    const bgr = g.createLinearGradient(bx, binY, bx, binY + binH);
+    bgr.addColorStop(0, col); bgr.addColorStop(.3, col); bgr.addColorStop(1, col + 'cc');
+    g.fillStyle = bgr; g.strokeStyle = C.brass; g.lineWidth = 3;
+    roundRect(g, bx, binY, binW, binH, 12); g.fill(); g.stroke();
+    
+    // Inner highlight
+    g.strokeStyle = C.brassBright; g.lineWidth = 1; g.globalAlpha = .4;
+    roundRect(g, bx + 3, binY + 3, binW - 6, binH - 6, 10); g.stroke(); g.globalAlpha = 1;
+    
+    // Label
+    g.fillStyle = '#04151a'; g.font = '800 17px Georgia,serif'; g.textAlign = 'center';
+    g.fillText(BIN_LABELS[bin], bx + binW / 2, binY + 32);
+    g.fillStyle = C.brassBright; g.font = '14px system-ui';
+    g.fillText(BIN_ICONS[bin], bx + binW / 2, binY + 56);
+    
+    // Brass handle
+    const hgr = g.createRadialGradient(bx + binW / 2, binY + binH - 10, 0, bx + binW / 2, binY + binH - 10, 8);
+    hgr.addColorStop(0, C.brassBright); hgr.addColorStop(1, C.brassDim);
+    g.fillStyle = hgr; g.beginPath(); g.arc(bx + binW / 2, binY + binH - 10, 8, 0, 6.283); g.fill();
+    g.strokeStyle = C.brassDim; g.lineWidth = 2; g.stroke();
+  });
+  
+  // Draw envelopes
+  g.font = '600 10px ui-monospace,monospace'; g.textAlign = 'center';
+  S.list.forEach(env => {
+    const ex = env.x, ey = env.y;
+    const col = env.type.color;
+    const w = env.w, h = env.h;
+    
+    g.save(); g.translate(ex + w/2, ey + h/2); g.rotate(env.rot); g.scale(env.scale, env.scale); g.translate(-w/2, -h/2);
+    
+    // Envelope shadow
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.globalAlpha = .3;
+    roundRect(g, 4, 4, w - 8, h - 8, 6); g.fill(); g.globalAlpha = 1;
+    
+    // Envelope body
+    const egr = g.createLinearGradient(0, 0, 0, h);
+    egr.addColorStop(0, '#123524'); egr.addColorStop(.5, '#0a2e22'); egr.addColorStop(1, '#0d251a');
+    g.fillStyle = egr; g.strokeStyle = col; g.lineWidth = 2.5;
+    roundRect(g, 0, 0, w, h, 6); g.fill(); g.stroke();
+    
+    // Glow on correct switch
+    if(env.glow > 0){
+      g.strokeStyle = col; g.lineWidth = 3; g.globalAlpha = env.glow;
+      g.shadowColor = col; g.shadowBlur = 15;
+      roundRect(g, 0, 0, w, h, 6); g.stroke();
+      g.shadowBlur = 0; g.globalAlpha = 1;
+    }
+    
+    // Brass corners
+    g.fillStyle = C.brass; g.globalAlpha = .95;
+    const cs = 6;
+    [[0,0],[w-cs,0],[0,h-cs],[w-cs,h-cs]].forEach(([cx,cy]) => {g.fillRect(cx, cy, cs, cs)});
+    g.globalAlpha = 1;
+    
+    // Type label
+    g.fillStyle = col; g.font = '700 12px system-ui';
+    g.fillText(env.type.label, w/2, 24);
+    
+    // Payload ID
+    g.fillStyle = C.ink + '80'; g.font = '400 9px ui-monospace,monospace';
+    g.fillText(env.payload.id, w/2, 38);
+    
+    // Icon
+    g.fillStyle = col; g.font = '16px system-ui';
+    g.fillText(env.type.icon, w/2, 28);
+    
+    // Progress bar
+    if(!env.scored){
+      const prog = Math.min(1, Math.max(0, env.y / (H - 110)));
+      g.fillStyle = col + '60'; roundRect(g, 4, h - 10, (w - 8) * prog, 4, 2); g.fill();
+    }
+    
+    g.restore();
+  });
+  
+  // Particles
+  for(let i = parts.length - 1; i >= 0; i--){
+    const p = parts[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 400 * dt; p.vx *= 0.995; p.l -= dt;
+    if(p.l <= 0){ parts.splice(i, 1); continue }
+    const a = Math.max(0, p.l / p.m);
+    g.globalAlpha = a; g.fillStyle = p.c;
+    if(p.sh){
+      p.rot += p.vr * dt;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+      g.fillRect(-p.sz/2, -p.sz/2, p.sz, p.sz);
+      g.restore();
+    }else{
+      g.beginPath(); g.arc(p.x, p.y, p.sz, 0, 6.283); g.fill();
+    }
+  } g.globalAlpha = 1;
+  
+  // Sparks
+  for(let i = sparks.length - 1; i >= 0; i--){
+    const s = sparks[i];
+    s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 200 * dt; s.l -= dt;
+    if(s.l <= 0){ sparks.splice(i, 1); continue }
+    g.globalAlpha = Math.max(0, s.l / s.m); g.fillStyle = s.c;
+    g.fillRect(s.x, s.y, 2, 2);
+  } g.globalAlpha = 1;
+  
+  // Rings
+  for(let r = rings.length - 1; r >= 0; r--){
+    const rg = rings[r]; rg.r += (rg.big ? 500 : 250) * dt; rg.l -= dt * (rg.big ? 1 : 1.5);
+    if(rg.l <= 0){ rings.splice(r, 1); continue }
+    g.globalAlpha = rg.l * .6; g.strokeStyle = rg.c; g.lineWidth = rg.big ? 5 : 2;
+    g.beginPath(); g.ellipse(W/2, H - 130, rg.r, rg.r * .12, 0, 0, 6.283); g.stroke();
+  } g.globalAlpha = 1;
+  
+  // Floating score text
+  g.font = '700 18px system-ui'; g.textAlign = 'center';
+  for(let j = pops.length - 1; j >= 0; j--){
+    const q = pops[j]; q.y += q.vy * dt; q.vy *= 1.02; q.l -= dt * .4;
+    if(q.l <= 0){ pops.splice(j, 1); continue }
+    g.globalAlpha = Math.min(1, q.l * 2); g.fillStyle = q.c;
+    g.font = q.big ? '900 22px Georgia,serif' : '700 16px system-ui';
+    g.fillText(q.t, W/2, q.y);
+  } g.globalAlpha = 1;
+  
+  // Wave banner
+  if(banner){
+    banner.l -= dt; if(banner.l <= 0) banner = null;
+    else{
+      const prog = 1 - banner.l / 2;
+      const ease = 1 - Math.pow(1 - prog, 3);
+      const bx = RM ? W/2 : W/2 + (1 - ease) * 200;
+      const a = Math.min(1, banner.l * 2);
+      g.globalAlpha = a; g.fillStyle = C.goldL;
+      g.font = '900 52px Georgia,serif'; g.textAlign = 'center'; 
+      g.shadowColor = C.gold; g.shadowBlur = 20;
+      g.fillText(banner.t, bx, H/2 - 20); g.shadowBlur = 0; g.globalAlpha = 1;
+    }
+  }
+  
+  // Damage flash
+  if(flash > 0 && !RM){ g.fillStyle = `rgba(${flashC},${flash * .4})`; g.fillRect(-20, -20, W + 40, H + 40); flash -= dt * 3.5 }
+  
+  g.restore();
+  
+  // Overlay screens
+  if(!running){
+    g.fillStyle = 'rgba(6,32,26,.95)'; g.fillRect(0, 0, W, H); g.textAlign = 'center';
+    if(S && S.over){
+      // Game over screen
+      g.fillStyle = C.danger; g.font = '800 38px Georgia,serif'; g.fillText('LEDGER IMBALANCE', W/2, H/2 - 100);
+      
+      // Stats panel
+      const py = H/2 - 30;
+      g.fillStyle = '#081e14'; g.strokeStyle = C.brass; g.lineWidth = 2;
+      roundRect(g, W/2 - 200, py, 400, 140, 12); g.fill(); g.stroke();
+      
+      g.fillStyle = C.ink; g.font = '600 16px system-ui';
+      g.fillText(`Final Score: ${S.score.toLocaleString()}`, W/2, py + 35);
+      g.fillText(`Accuracy: ${S.over.acc}%  (${S.over.correct}/${S.over.total} routed)`, W/2, py + 60);
+      g.fillStyle = C.goldL; g.font = '800 24px Georgia,serif';
+      g.fillText(`Grade: ${S.over.grade}`, W/2, py + 95);
+      
+      g.fillStyle = C.goldL; g.font = '600 15px system-ui';
+      g.fillText('Press Enter for next shift', W/2, H/2 + 130);
+      g.fillStyle = C.brass; g.font = '12px system-ui';
+      g.fillText('Keys 1/2/3 or click switches to toggle junctions', W/2, H/2 + 155);
+    }else{
+      // Start screen
+      g.fillStyle = C.goldL; g.font = '800 44px Georgia,serif'; g.fillText('WEBHOOK TRIAGE', W/2, H/2 - 80);
+      g.fillStyle = C.ink; g.font = '600 18px system-ui'; 
+      g.fillText('Route incoming webhooks to the correct ledger bin.', W/2, H/2 - 30);
+      g.font = '500 15px system-ui'; g.fillStyle = C.gold;
+      g.fillText('VALID SIG → ACCEPT    BAD SIG → REJECT', W/2, H/2);
+      g.fillText('DUPE TXN → DEDUPE    OUT-OF-ORDER → INQUIRY', W/2, H/2 + 25);
+      
+      g.fillStyle = C.goldL; g.font = '700 16px system-ui'; g.fillText('Press Enter to begin shift', W/2, H/2 + 70);
+      g.fillStyle = C.brass; g.font = '13px system-ui'; g.fillText('Keys 1/2/3 or click switches to toggle junctions', W/2, H/2 + 100);
+    }
+  }
+  if(paused && running){
+    g.fillStyle = 'rgba(6,32,26,.85)'; g.fillRect(0, 0, W, H);
+    g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '800 36px Georgia,serif'; g.fillText('PAUSED', W/2, H/2 - 10);
+    g.font = '600 14px system-ui'; g.fillStyle = C.gold; g.fillText('Press P to resume', W/2, H/2 + 35);
+  }
+}
+
+// ===== INPUT HANDLING =====
+function start(){
+  reset(); running = true; paused = false; hud(); tone('start'); live('Shift started. Route webhooks to correct bins.');
+}
+function toggleSnd(){ snd = !snd; const sb = document.getElementById('snd'); sb.setAttribute('aria-pressed', snd); sb.textContent = 'Sound: ' + (snd ? 'on' : 'off') + ' (M)'; }
+
+document.getElementById('start').onclick = start;
+document.getElementById('sw1').onclick = () => act(0);
+document.getElementById('sw2').onclick = () => act(1);
+document.getElementById('sw3').onclick = () => act(2);
+document.getElementById('pause').onclick = () => { if(running) paused = !paused };
+document.getElementById('snd').onclick = toggleSnd;
+
+addEventListener('keydown', e => {
+  const k = e.key;
+  if(k === 'Enter' && !running){ start(); e.preventDefault() }
+  else if(k === '1'){ act(0); e.preventDefault() }
+  else if(k === '2'){ act(1); e.preventDefault() }
+  else if(k === '3'){ act(2); e.preventDefault() }
+  else if(k === 'm' || k === 'M'){ toggleSnd() }
+  else if(k === 'p' || k === 'P'){ if(running) paused = !paused }
+});
+
+// Touch/click on canvas for switches
+cv.addEventListener('click', e => {
+  if(!running || paused) return;
+  const rect = cv.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * W / rect.width;
+  SWITCHES.forEach((sw, si) => {
+    const sx = getSwitchX(si);
+    if(Math.abs(x - sx) < 70) act(si);
+  });
+}, {passive: true});
+
+// ===== INIT =====
+reset(); hud(); requestAnimationFrame(loop);
+window.__LW = {act, start, state: () => S};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MENA PayOps | فحص المدفوعات محليًا وتدقيق واجهات RTL</title>
+<meta name="description" content="تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.">
+<link rel="canonical" href="https://qidarsarhan.github.io/mena-payops/ar/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/mena-payops/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/mena-payops/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/mena-payops/ar/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="MENA PayOps | فحص المدفوعات محليًا وتدقيق واجهات RTL">
+<meta property="og:description" content="تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.">
+<meta property="og:url" content="https://qidarsarhan.github.io/mena-payops/ar/">
+<meta property="og:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="MENA PayOps">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20color%3D%22%2307533f%22%20role%3D%22img%22%3E%3Ctitle%3EMENA%20PayOps%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M38%206%2070%2042%2038%2078%206%2042Z%20M14%2033%2038%2060%2062%2033%20M14%2051%2038%2024%2062%2051%22%2F%3E%3Cpath%20d%3D%22M22%2051h8l16-18h8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2251%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2233%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"MENA PayOps","description":"تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.","url":"https://qidarsarhan.github.io/mena-payops/ar/","programmingLanguage":"Python","inLanguage":"ar"}</script>
+<style>
+:root{--canvas:#f4ecd8;--paper:#fffbef;--wash:#ede3c8;--ink:#182a24;--muted:#515c50;--emerald:#07533f;--heading:#083f33;--inverse:#fff7e4;--rule:#cec4a9;--lattice:#8c9d7d;--verify:#2bd576;--error:#ff5d6c;--finding:#8b342d;--humanist:"Optima", "Candara", "Segoe UI", system-ui, sans-serif;--arabic:"Geeza Pro", "Segoe UI", Arial, system-ui, sans-serif;--code:ui-monospace, "Cascadia Code", Consolas, monospace;--panel:4px;--control:4px;--pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M0%2012%2012%200%2024%2012%2012%2024Z%20M0%200%2024%2024%20M0%2024%2024%200%22%20fill%3D%22none%22%20stroke%3D%22%238c9d7d%22%20stroke-width%3D%22.75%22%2F%3E%3C%2Fsvg%3E");}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.6 var(--humanist)}
+[lang=ar] body{font-family:var(--arabic)}
+a{color:var(--emerald);text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--emerald);outline-offset:4px;box-shadow:0 0 0 2px #fff}
+.skip{position:absolute;inset-inline-start:1rem;inset-block-start:1rem;z-index:2;background:var(--paper);padding:.65rem}
+.skip:not(:focus){clip-path:inset(50%)}
+.wrap{inline-size:min(100% - 3rem,68rem);margin-inline:auto}
+.masthead{border-block-start:5px solid var(--emerald);border-block-end:1px solid var(--rule)}
+nav,.links,.brand,.actions,footer .wrap{display:flex;align-items:center;flex-wrap:wrap}
+nav,footer .wrap{justify-content:space-between;gap:.8rem 2rem;padding-block:1rem}
+.brand,.links,.actions{gap:.7rem 1.4rem}
+.brand{gap:.55rem;font-weight:800;text-decoration:none;font-size:1.09rem}
+.links{font-size:.91rem;font-weight:700}
+.locale{border-inline-start:1px solid var(--rule);padding-inline-start:1rem}
+.hero{padding-block:clamp(2rem,6vw,5rem) 0}
+.hero-copy{padding-inline:clamp(1rem,4vw,3rem);border-inline-start:4px solid var(--emerald)}
+h1,h2,h3,p{margin-block-start:0}
+h1{font-weight:800;font-size:clamp(2.25rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.047em;margin-block-end:1.2rem}
+[lang=ar] h1{letter-spacing:normal;line-height:1.25;font-size:clamp(2rem,6.6vw,4.8rem)}
+h1 span{display:block;color:var(--emerald)}
+h2{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.25;margin-block-end:.85rem;color:var(--heading)}
+h3{font-size:1.13rem;margin-block-end:.3rem}
+p,li{color:var(--muted)}
+.kicker{font-size:.88rem;font-weight:800;color:var(--emerald);margin-block-end:.8rem}
+.lead{font-size:1.13rem;max-inline-size:54ch;margin-block-end:1.25rem}
+.button{display:inline-block;border:1px solid var(--emerald);border-radius:var(--control);padding:.6rem 1rem;font-weight:800;text-decoration:none;transition:transform .16s ease}
+.button:hover{transform:translateY(-2px)}
+.button.primary,.tabs button[aria-selected=true]{background:var(--emerald);color:var(--inverse)}
+.ledger{margin:clamp(1.65rem,4vw,3rem) 0 0;padding:.75rem;background:var(--wash) var(--pattern);border:1px solid var(--rule);border-radius:var(--panel);box-shadow:0 14px 28px -24px var(--ink)}
+.ledger-sheet{background:var(--paper);border:1px solid var(--rule)}
+.ledger-title{padding:.7rem 1.1rem;background:var(--emerald);color:var(--inverse);font-weight:800}
+.recorded-dot{display:inline-block;inline-size:.55rem;block-size:.55rem;border-radius:50%;background:var(--verify);margin-inline-end:.55rem;animation:pulse 1.2s ease 2}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #2bd57655}}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+.ledger pre,.pane pre,.build-command{padding:.8rem 1rem}
+pre,code{font-family:var(--code)}
+pre{margin:0;font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
+table{inline-size:100%;table-layout:fixed;border-collapse:collapse;text-align:start}
+th,td{padding:.65rem 1rem;text-align:start;overflow-wrap:anywhere}
+tbody tr:nth-child(even){background:#f9f2e0}
+td,tbody th{border-block-start:1px solid var(--rule);font-size:.86rem;font-weight:400;animation:reveal .28s both;animation-delay:calc(var(--row) * 90ms)}
+thead{background:var(--wash);color:var(--heading);font-size:.82rem}
+thead th:first-child{inline-size:43%}
+thead th:last-child{inline-size:33%}
+td.bad{color:var(--finding)}
+td.fix,.total{color:var(--emerald);font-weight:800}
+tfoot td{background:var(--wash)}
+.stats{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-block:1rem 0;padding:.6rem 0;list-style:none}
+.stats li{font-size:.91rem}
+.stats strong{color:var(--emerald);font-size:1.25rem;margin-inline-end:.35rem;font-variant-numeric:tabular-nums}
+section{scroll-margin-block-start:1rem}
+.workflow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem 2rem;padding-block:clamp(2.75rem,7vw,5.5rem)}
+.steps{margin:0;padding-inline-start:1.7rem}
+.steps li{padding:.85rem .6rem;border-block-start:1px solid var(--rule)}
+.steps li::marker{color:var(--emerald);font-weight:800}
+.steps p,.record p{margin:0}
+.setup{background:var(--wash);border-block:1px solid var(--rule);padding-block:clamp(2.25rem,5vw,4rem)}
+.compat p{max-inline-size:62ch;margin-block-end:.85rem}
+.agent-list{display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;margin:0;padding:0;font-size:.9rem}
+.agent-list li{color:var(--heading);font-weight:700}
+#install{margin-block-start:2rem}
+.install-console{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);background:var(--paper);border:1px solid var(--rule);border-radius:var(--panel)}
+.tabs{display:grid;align-content:start;border-inline-end:1px solid var(--rule);padding:.5rem}
+.tabs button{font:700 .91rem/1.3 var(--humanist);text-align:start;border:0;border-radius:var(--control);background:transparent;color:var(--emerald);padding:.55rem .65rem;cursor:pointer}
+.tabs button:hover:not([aria-selected=true]){background:var(--wash)}
+.pane{padding:1.2rem;min-inline-size:0}
+.pane p{margin-block-end:.6rem}
+.pane pre,.build-command{color:var(--emerald);background:var(--wash);border-inline-start:3px solid var(--emerald)}
+.note{margin-block:1rem .4rem}
+.build-command{background:var(--paper)}
+.evidence{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.record{background:var(--paper);border:1px solid var(--rule);border-block-start:3px solid var(--emerald);padding:1rem}
+.tag{display:inline-block;color:var(--emerald);background:var(--wash);font-size:.72rem;font-weight:800;padding:.14rem .38rem;margin-block-end:.55rem}
+.limits{border-inline-start:4px solid var(--emerald);padding:.8rem clamp(1rem,3vw,2rem);margin-block:0 clamp(2.5rem,6vw,4.5rem)}
+.limit-box{padding-inline-start:1.2rem;margin:0}
+.limit-box li+li{margin-block-start:.65rem}
+footer{border-block-start:.6rem solid transparent;border-image:var(--pattern) 8 round;background:var(--wash);font-size:.9rem}
+@media(max-width:640px){
+  .wrap{inline-size:calc(100% - 1.5rem)}
+  .workflow,.records{grid-template-columns:1fr}
+  .install-console{grid-template-columns:1fr}
+  .tabs{display:flex;overflow-x:auto;border-inline-end:0;border-block-end:1px solid var(--rule)}
+  .tabs button{flex:0 0 auto;white-space:nowrap}
+  .tabs button:focus-visible{outline-offset:-3px}
+  .ledger{padding:.4rem}
+  td,th{padding:.5rem .4rem}
+  td,tbody th,thead{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .button:hover{transform:none}
+}
+</style>
+<style data-ctl>.locale{border-color:#8c8573}@media(max-width:640px){.tabs button[aria-selected=true]:focus-visible{outline-color:var(--inverse)}}</style><style>nav a{display:inline-flex;align-items:center;min-block-size:24px}</style>
+<style data-community-style>
+:root {
+      --c1: #38bdf8; /* لون التمييز الأساسي (Sky 400 - تباين ~11:1 على #0b0f17) */
+      --c2: #34d399; /* لون التمييز الثانوي (Emerald 400 - تباين ~11.2:1 على #0b0f17) */
+      --bg: #0b0f17; /* الخلفية الداكنة المطلوبة */
+      --surface: #121824; /* مساحة البطاقات المرتفعة */
+      --surface-hover: #192233; /* خلفية البطاقة عند التحويم */
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc; /* سطوع 0.95 - تباين > 18:1 على #0b0f17 */
+      --text-secondary: #e2e8f0; /* تباين > 14:1 على #0b0f17 */
+      --text-muted: #94a3b8; /* تباين > 6.5:1 على #0b0f17 و > 5.5:1 على البطاقة */
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --warning-border: rgba(245, 158, 11, 0.3);
+      --warning-text: #fcd34d; /* تباين > 13:1 على #0b0f17 وخلفية التحذير */
+      --focus-ring: #34d399;
+      --radius-lg: 1rem;
+      --radius-md: 0.625rem;
+      --radius-sm: 0.375rem;
+    }
+
+    /* ------------------------------------------------------------
+       Community Section (Logical CSS Properties for LTR & RTL)
+       ------------------------------------------------------------ */
+    #community {
+      inline-size: 100%;
+      max-inline-size: 1100px;
+      margin-inline: auto;
+      padding-block: 2rem;
+    }
+
+    .community-header {
+      text-align: center;
+      margin-block-end: 2.75rem;
+      max-inline-size: 680px;
+      margin-inline: auto;
+    }
+
+    .community-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.75rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-block-end: 0.875rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .community-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-block-end: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .community-subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* بطاقتان جنباً إلى جنب، مكدستان عمودياً على الشاشات الصغيرة (< 768px) */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .community-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    }
+
+    .community-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-head {
+      margin-block-end: 1.5rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .card-icon {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.contribute {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--c1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card-icon.support {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--c2);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .card-icon svg {
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+    }
+
+    .card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-summary {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* قائمة الروابط */
+    .community-links {
+      list-style: none; padding: 0; margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    /* هدف اللمس التفاعلي: حجم لا يقل عن 44px */
+    .community-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding-block: 0.625rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .community-link-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* حلقات التركيز المرئية */
+    .community-link-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    .link-inner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .link-symbol {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      flex-shrink: 0;
+      color: var(--c1);
+    }
+
+    .community-card:nth-child(2) .link-symbol {
+      color: var(--c2);
+    }
+
+    .link-text {
+      color: inherit;
+    }
+
+    .link-badge {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-inline-start: auto;
+      padding-inline: 0.5rem;
+      padding-block: 0.125rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .link-chevron {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+      opacity: 0.6;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform: scaleX(-1);
+    }
+
+    .community-link-btn:hover .link-chevron {
+      opacity: 1;
+      transform: translate(-2px, -2px) scaleX(-1);
+    }
+
+    /* صندوق تنبيه أمان العملات المشفرة */
+    .crypto-notice {
+      margin-block-start: 1.25rem;
+      padding-block: 0.75rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      color: var(--warning-text);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .crypto-notice svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex-shrink: 0;
+      margin-block-start: 0.125rem;
+    }
+
+    .crypto-notice strong {
+      font-weight: 700;
+    }
+
+    /* ------------------------------------------------------------
+       إخفاء الروابط الفارغة عبر السمة data-empty
+       توثيق: إضافة 'data-empty' أو 'data-empty="true"'
+       إلى عنصر <a> أو <li> الأب يؤدي إلى إخفاء الرابط تلقائياً
+       في حال لم تكن القيمة محددة أو كانت فارغة.
+       ------------------------------------------------------------ */
+    [data-empty],
+    [data-empty="true"],
+    li:has(> [data-empty]),
+    li:has(> [data-empty="true"]) {
+      display: none !important;
+    }
+
+    /* ------------------------------------------------------------
+       إمكانية الوصول: تقليل الحركة للمستخدمين (prefers-reduced-motion)
+       ------------------------------------------------------------ */
+    @media (prefers-reduced-motion: reduce) {
+      }
+</style>
+<style data-mk-footer-style>
+footer.mk-footer{display:block;inline-size:min(72rem,calc(100% - 3rem));margin:3rem auto 0;padding:2.5rem 0 1.5rem;border:0;border-block-start:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:.9rem;line-height:1.55;text-align:start}
+.mk-footer .mk-f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:2rem 2.5rem}
+.mk-footer .mk-f-h{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.mk-footer:lang(ar) .mk-f-h,.mk-footer[dir=rtl] .mk-f-h{letter-spacing:0;text-transform:none;font-size:.85rem}
+.mk-footer nav{display:block;padding:0;margin:0;border:0;block-size:auto;min-block-size:0;position:static}
+.mk-footer ul{list-style:none;margin:0;padding:0}
+.mk-footer li{margin:0}
+.mk-footer a{color:inherit;opacity:.82;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);display:inline-block;padding:.2rem 0}
+.mk-footer a:hover{opacity:1}
+.mk-footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px;opacity:1}
+.mk-footer .mk-f-name{display:block;font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.mk-footer .mk-f-muted{opacity:.7;margin:0}
+.mk-footer .mk-f-note{margin:1.5rem 0 0;opacity:.7}
+.mk-footer .mk-f-bar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;margin-block-start:2rem;padding-block-start:1rem;border-block-start:1px solid color-mix(in srgb,currentColor 12%,transparent);opacity:.75;font-size:.82rem}
+</style>
+<style data-play-style>
+
+#play [data-play-open]{min-block-size:44px}
+.play-dialog:not([open]){display:none}
+.play-note{margin-block:.5rem 0;color:var(--muted,var(--mute,currentColor))}
+.play-dialog{box-sizing:border-box;inline-size:min(96vw,1100px);block-size:86vh;margin:auto;padding:0;border:1px solid var(--border,var(--line,var(--rule,currentColor)));border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:var(--paper,var(--panel,Canvas));color:inherit;overflow:auto}
+.play-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.play-dialog::backdrop{background:rgb(0 0 0 / 65%)}
+.play-dialog-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;padding:.5rem .75rem}
+.play-dialog-bar a{font-size:.875rem}
+.play-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.75rem}
+.play-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-end:auto}
+.play-tabs button{min-block-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-tabs button[aria-pressed=true]{background:var(--play-accent,currentColor);color:var(--play-on,Canvas);border-color:transparent}
+.play-close{min-block-size:44px;min-inline-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.play-dialog iframe{display:block;inline-size:100%;block-size:100%;border:0}
+#play [data-play-open]:focus-visible,.play-dialog :focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.7)}
+.play-dialog iframe:focus-visible{outline-offset:-3px}
+[hidden]{display:none!important}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
+<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
+.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
+html[dir=rtl] .mk-progress{transform-origin:100% 50%}
+.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
+.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
+.mk-hero{position:relative;isolation:isolate}
+.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
+.mk-rv.mk-in{opacity:1;transform:none}
+.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
+@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
+.mk-shine{position:relative;overflow:hidden}
+.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
+.mk-shine:hover::after{inset-inline-start:120%}
+@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">انتقل إلى المحتوى</a>
+<header class="masthead"><div class="wrap"><nav aria-label="التنقل الرئيسي">
+  <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 84" width="24" height="27" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M38 6 70 42 38 78 6 42Z M14 33 38 60 62 33 M14 51 38 24 62 51"/><path d="M22 51h8l16-18h8"/></g><g fill="currentColor"><circle cx="22" cy="51" r="4"/><circle cx="54" cy="33" r="4"/></g></svg><bdi dir="ltr">MENA PayOps</bdi></a>
+  <div class="links"><a href="#how">كيف يعمل</a><a href="#agents">الوكلاء</a><a href="#limits">الحدود</a><a class="locale" href="../index.html" hreflang="en" lang="en" dir="ltr">English</a><a class="button" href="#install">التثبيت</a></div>
+</nav></div></header>
+<main id="top" tabindex="-1">
+<div class="wrap">
+<div class="hero">
+<div class="hero-copy">
+<p class="kicker">فحوص محلية للمدفوعات وواجهات <bdi dir="ltr">RTL</bdi></p>
+    <h1>تحقّق من إشعار الدفع. <span>وافحص واجهة الدفع.</span></h1>
+    <p class="lead">تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.</p>
+    <div class="actions"><a class="button primary" href="#install">جهّز وكيلك</a><a class="button" href="#catch">شاهد نتيجة الفحص</a><a class="button" href="#play">جرّب اللعبة في دقيقتين</a></div>
+</div>
+<figure class="ledger" id="catch" aria-labelledby="ledger-title"><div class="ledger-sheet">
+<div class="ledger-title" id="ledger-title"><span class="recorded-dot" aria-hidden="true"></span>نتيجة مسجّلة لفحص واجهة الدفع</div>
+<pre dir="ltr"><code>python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html</code></pre>
+<table dir="ltr" aria-labelledby="ledger-title"><thead><tr><th scope="col" dir="rtl">الموضع</th><th scope="col" dir="rtl">المخالفة</th><th scope="col" dir="rtl">البديل المقترح</th></tr></thead><tbody>
+<tr style="--row:0"><th scope="row"><code>docs/demo/checkout.html:1:18:</code></th><td class="bad"><code>ml-4</code></td><td class="fix"><code>ms-4</code></td></tr>
+<tr style="--row:1"><th scope="row"><code>docs/demo/checkout.html:1:23:</code></th><td class="bad"><code>text-left</code></td><td class="fix"><code>text-start</code></td></tr>
+<tr style="--row:2"><th scope="row"><code>docs/demo/checkout.html:2:16:</code></th><td class="bad"><code>margin-right</code></td><td class="fix"><code>margin-inline-end</code></td></tr>
+<tr style="--row:3"><th scope="row"><code>docs/demo/checkout.html:2:35:</code></th><td class="bad"><code>float: left</code></td><td class="fix"><code>float: inline-start</code></td></tr>
+</tbody><tfoot><tr style="--row:4"><td colspan="3" class="total"><code>4 finding(s)</code></td></tr></tfoot></table>
+</div></figure>
+<ul class="stats"><li><strong>4</strong>أدوات بالمكتبة القياسية</li><li><strong>13</strong>قواعد لفحص RTL</li><li><strong>0</strong>تبعيات وقت التشغيل</li></ul>
+</div>
+<section id="play" style="--play-accent:#0f6b53;--play-on:#fff"><h2>افهم المشكلة عمليًا في دقيقتين</h2><p class="play-copy"><strong>وجّه كل إشعار دفع إلى وجهته.</strong> <a href="../play/index.html">العب Webhook Triage</a>: وجّه كل إشعار webhook خاص بالدفع إلى وجهته الصحيحة.</p><div class="play-actions"><button type="button" class="button primary" data-play-open="../play/index.html" hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب الآن</button></div><p class="play-note" id="play-note">هذا تمرين تدريبي بالمحاكاة، وليس نتيجة فحص حقيقية.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><a href="../play/index.html" target="_self" data-play-full>افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><iframe title="لعبة التدريب التفاعلية" allow="autoplay 'none'; fullscreen" tabindex="0"></iframe></dialog></section>
+<section id="how" class="workflow"><h2>كيف يعمل</h2><ol class="steps"><li><h3>تحقّق من الإشعار</h3><p>افحص التوقيع قبل تنفيذ أي إجراء يغيّر حالة الدفع. تتحقق الأدوات المحلية من توقيعات Paymob باستخدام HMAC-SHA512، ومن توقيعات Fawry باستخدام SHA-256.</p></li><li><h3>اضبط تحديث حالة الدفع</h3><p>كيّف سجل SQLite المرجعي المصمّم لـ Paymob لمنع تكرار العمليات والتعامل مع تحديثات الحالة القديمة.</p></li><li><h3>افحص واجهة الدفع</h3><p>افحص شيفرة واجهة الدفع بحثًا عن خصائص CSS وأدوات Tailwind المرتبطة باتجاه ثابت، ثم راجع البدائل المنطقية المقترحة.</p></li></ol></section>
+</div>
+<div class="setup"><div class="wrap">
+<section id="agents" class="compat">
+  <h2>الوكلاء الذين تتوفر لهم تعليمات الإعداد</h2>
+  <div><p>يوثّق ملف README إعداد هذه الأدوات والوكلاء. لا تؤكّد الأدلة المتاحة التثبيت المباشر أو اكتشاف المهارة تلقائيًا (UNVERIFIED).</p>
+  <ul class="agent-list"><li><bdi dir="ltr">Claude Code</bdi></li><li><bdi dir="ltr">Codex</bdi></li><li><bdi dir="ltr">Gemini CLI</bdi></li><li><bdi dir="ltr">OpenCode</bdi></li><li><bdi dir="ltr">GitHub Copilot</bdi></li><li><bdi dir="ltr">Antigravity</bdi></li><li><bdi dir="ltr">skills CLI</bdi></li><li><bdi dir="ltr">Claude.ai</bdi></li><li><bdi dir="ltr">ChatGPT / Gemini</bdi></li></ul></div>
+</section>
+<section id="install">
+  <div><h2>التثبيت</h2><p>اتّبع خطوات الإعداد الموثّقة في README. الرمز <bdi dir="ltr">QidarSarhan</bdi> يشير إلى اسم مالك المستودع.</p></div>
+  <div><div class="install-console"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="التثبيت"><button type="button" id="tab-0" role="tab" aria-controls="pane-0" aria-selected="true" tabindex="0"><bdi dir="ltr">Claude Code</bdi></button><button type="button" id="tab-1" role="tab" aria-controls="pane-1" aria-selected="false" tabindex="-1"><bdi dir="ltr">Codex</bdi></button><button type="button" id="tab-2" role="tab" aria-controls="pane-2" aria-selected="false" tabindex="-1"><bdi dir="ltr">Gemini CLI</bdi></button><button type="button" id="tab-3" role="tab" aria-controls="pane-3" aria-selected="false" tabindex="-1"><bdi dir="ltr">OpenCode</bdi></button><button type="button" id="tab-4" role="tab" aria-controls="pane-4" aria-selected="false" tabindex="-1"><bdi dir="ltr">GitHub Copilot</bdi></button><button type="button" id="tab-5" role="tab" aria-controls="pane-5" aria-selected="false" tabindex="-1"><bdi dir="ltr">Antigravity</bdi></button><button type="button" id="tab-6" role="tab" aria-controls="pane-6" aria-selected="false" tabindex="-1"><bdi dir="ltr">skills CLI</bdi></button><button type="button" id="tab-7" role="tab" aria-controls="pane-7" aria-selected="false" tabindex="-1"><bdi dir="ltr">Claude.ai</bdi></button><button type="button" id="tab-8" role="tab" aria-controls="pane-8" aria-selected="false" tabindex="-1"><bdi dir="ltr">ChatGPT / Gemini</bdi></button></div>
+  <div class="pane" id="pane-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0"><p>استخدم الأمرين الموثّقين لتثبيت الإضافة.</p><pre dir="ltr"><code>/plugin marketplace add QidarSarhan/mena-payops
+/plugin install mena-payops@mena-payops</code></pre></div>
+<div class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" hidden><p>فكّ ضغط mena-payops-skill.zip في أحد المسارين الموضّحين.</p><pre dir="ltr"><code>.agents/skills/  ·  ~/.agents/skills/</code></pre></div>
+<div class="pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><p>فكّ ضغط mena-payops-skill.zip في المجلد الموضّح.</p><pre dir="ltr"><code>.gemini/skills/</code></pre></div>
+<div class="pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden><p>فكّ ضغط mena-payops-skill.zip في المجلد الموضّح.</p><pre dir="ltr"><code>.opencode/skills/</code></pre></div>
+<div class="pane" id="pane-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><p>فكّ ضغط mena-payops-skill.zip في أحد المسارين الموضّحين.</p><pre dir="ltr"><code>.github/skills/  ·  ~/.copilot/skills/</code></pre></div>
+<div class="pane" id="pane-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden><p>انسخ المهارة إلى أحد المجلدين الموضّحين.</p><pre dir="ltr"><code>.agents/skills/mena-payops/  ·  ~/.gemini/config/skills/mena-payops/</code></pre></div>
+<div class="pane" id="pane-6" role="tabpanel" aria-labelledby="tab-6" tabindex="0" hidden><p>استخدم الأمر الموثّق لأداة skills CLI.</p><pre dir="ltr"><code>npx skills add QidarSarhan/mena-payops</code></pre></div>
+<div class="pane" id="pane-7" role="tabpanel" aria-labelledby="tab-7" tabindex="0" hidden><p>ارفع الحزمة بصفتها مهارة مخصّصة.</p><pre dir="ltr"><code>mena-payops-skill.zip</code></pre></div>
+<div class="pane" id="pane-8" role="tabpanel" aria-labelledby="tab-8" tabindex="0" hidden><p>الصق نص المهايئ في المحادثة، ثم شغّل الأدوات محليًا والصق نتائجها فيها.</p><pre dir="ltr"><code>adapters/chat-prompt.md</code></pre></div>
+  </div><p class="note">لبناء الحزم محليًا، شغّل الأمر الوارد في README من المجلد الجذر للمستودع.</p>
+  <pre class="build-command" dir="ltr"><code>python3 -I tools/build.py --dist</code></pre></div>
+</section>
+</div></div>
+<div class="wrap">
+<section id="evidence" class="evidence"><h2>الأدلة</h2><div class="records"><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>نتيجة فحص واجهة الدفع</h3><p>تطابق مخرجات الفحص نتائج مثال الدفع المرفق، كما هو موثّق في الملف docs/demo/rtl-output.txt.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>نطاق HMAC لدى Paymob</h3><p>يوقّع الفاحص المحلي 20 حقلًا بترتيب معجمي ثابت لمسارات المفاتيح. تبقى بقية حقول البيانات خارج نطاق HMAC.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">PARTIAL</span><h3>توقيع Fawry V2</h3><p>يفحص البرنامج المحلي توقيعات SHA-256 وفق ترتيب حقول مأخوذ من مصادر ثانوية. التحقق عبر بيئة الاختبار الرسمية ما زال غير مؤكّد (UNVERIFIED).</p></article></div></section>
+<section id="limits" class="limits"><h2>الحدود</h2><ul class="limit-box"><li>تُجرى الفحوص محليًا. لم تُختبر أي من البوابتين ببيانات تاجر حقيقية. تحقّق من ترتيب حقول Fawry V2 في وثائق التاجر أو بيئة الاختبار، ويمكنك تغييره باستخدام <bdi dir="ltr">--order</bdi>.</li><li>حدّد خريطة حالات Fawry قبل استخدام سجل SQLite المصمّم لـ Paymob. يتجاهل السجل التحديثات ذات الرتبة الأدنى والتحديثات المتعارضة ذات الرتبة نفسها. لا تغيّر عملية capture الفرعية حالة المعاملة الأصلية.</li><li>قد يفوّت فحص RTL بالتعبيرات النمطية بعض المشكلات أو ينبّه إلى شيفرة مقصودة. راجع الأرقام والنص ثنائي الاتجاه وسمتَي dir وlang يدويًا. تتطلّب بدائل Tailwind المنطقية الإصدار 3.3 أو أحدث.</li><li>لا تُغني نتيجة الفحص السليمة عن تدقيق مسار الدفع الكامل. لم تؤكّد أدلة المنتج التثبيت المباشر أو التشغيل على Windows وmacOS أو توافر الاسم. تجنّب استبدال مجلد مهارة موجود.</li></ul></section>
+</div>
+
+<section id="community" aria-labelledby="community-heading">
+    <div class="community-header">
+      <span class="community-kicker">انضم إلينا</span>
+      <h2 id="community-heading" class="community-title">مجتمع المشروع</h2>
+      <p class="community-subtitle">سواء كنت تقدم تحسينات برمجية، أو تشارك في حل المشكلات، فإن مساهمتك تساعد على تحسين هذا المشروع.</p>
+    </div>
+
+    <div class="community-grid">
+      <!-- البطاقة الأولى: المساهمة -->
+      <article class="community-card" aria-labelledby="contribute-title">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div class="card-icon contribute" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"></circle>
+                <circle cx="6" cy="6" r="3"></circle>
+                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                <line x1="6" y1="9" x2="6" y2="21"></line>
+              </svg>
+            </div>
+            <h3 id="contribute-title" class="card-title">المساهمة</h3>
+          </div>
+          <p class="card-summary">شارك في تطوير الشفرة المصدرية، أو أبلغ عن العيوب، أو انضم للنقاشات الهندسية، أو اختر مهمتك الأولى لبدء المساهمة.</p>
+        </div>
+
+        <ul class="community-links">
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/mena-payops/issues">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span class="link-text">المشكلات (Issues)</span>
+              </span>
+              <span class="link-badge">تتبع الأخطاء</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/mena-payops/discussions">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="link-text">المناقشات (Discussions)</span>
+              </span>
+              <span class="link-badge">منتدى الحوار</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/mena-payops/releases">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span class="link-text">الإصدارات (Releases)</span>
+              </span>
+              <span class="link-badge">سجل التغييرات</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="community-link-btn" href="https://github.com/QidarSarhan/mena-payops/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">
+              <span class="link-inner-left">
+                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="link-text">مهام مناسبة للمبتدئين (Good first issues)</span>
+              </span>
+              <span class="link-badge">نقطة انطلاق</span>
+              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- البطاقة الثانية: الدعم -->
+      </div>
+  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
+</main>
+<footer class="mk-footer" data-mk-footer>
+<div class="mk-f-grid">
+<div><span class="mk-f-name">MENA PayOps</span><p class="mk-f-muted">جزء من منظومة OmniMesh</p></div>
+<nav aria-label="المشروع"><p class="mk-f-h">المشروع</p><ul><li><a href="https://github.com/QidarSarhan/mena-payops" rel="noopener">الكود المصدري</a></li><li><a href="https://github.com/QidarSarhan/mena-payops/issues" rel="noopener">المشكلات</a></li><li><a href="https://github.com/QidarSarhan/mena-payops/discussions" rel="noopener">النقاشات</a></li><li><a href="https://github.com/QidarSarhan/mena-payops/releases" rel="noopener">الإصدارات</a></li></ul></nav>
+<nav aria-label="استكشف"><p class="mk-f-h">استكشف</p><ul><li><a href="../play/index.html">العب</a></li><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="#">العودة إلى الأعلى</a></li></ul></nav>
+<nav aria-label="قانوني"><p class="mk-f-h">قانوني</p><ul><li>الرخصة: Apache-2.0</li><li><a href="https://github.com/QidarSarhan/mena-payops/blob/main/LICENSE" rel="noopener">اقرأ الرخصة</a></li><li>لا توجد نصوص تتبّع في هذا الموقع.</li></ul></nav>
+</div>
+<div class="mk-f-bar"><span>© 2026 Qidar Sarhan</span><span>قبل الإصدار: لم يُنشر بعد</span></div>
+</footer>
+<script>const tablist = document.querySelector('[role=tablist]');
+const tabs = [...tablist.querySelectorAll('[role=tab]')];
+const narrow = matchMedia('(max-width:640px)');
+const setOrientation = () => tablist.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+narrow.addEventListener('change', setOrientation);
+setOrientation();
+function select(tab) {
+  for (const item of tabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', active);
+    item.tabIndex = active ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => select(tab));
+  tab.addEventListener('keydown', event => {
+    const horizontal = narrow.matches;
+    const step = document.dir === 'rtl' ? -1 : 1;
+    const next = {
+      ArrowDown: horizontal ? undefined : i + 1,
+      ArrowUp: horizontal ? undefined : i - 1,
+      ArrowRight: horizontal ? i + step : undefined,
+      ArrowLeft: horizontal ? i - step : undefined,
+      Home: 0, End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    select(target);
+    target.focus();
+  });
+});</script>
+<script data-play>
+
+(function () {
+  'use strict';
+  var section = document.getElementById('play');
+  if (!section) return;
+  var openers = section.querySelectorAll('[data-play-open]');
+  var dialog = section.querySelector('.play-dialog');
+  if (!dialog || !openers.length) return;
+  if (typeof dialog.showModal !== 'function') {
+    // No <dialog> support: openers become plain links to the full game pages.
+    openers.forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () { window.location.href = btn.getAttribute('data-play-open'); });
+    });
+    return;
+  }
+  var frame = dialog.querySelector('iframe');
+  var full = dialog.querySelector('[data-play-full]');
+  var tabs = dialog.querySelectorAll('[data-game-tab]');
+  var last = null;
+  function load(src) {
+    frame.src = src;
+    if (full) full.href = src;
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-game-tab') === src ? 'true' : 'false');
+    });
+  }
+  openers.forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (dialog.open) return;
+      last = btn;
+      dialog.showModal();
+      load(btn.getAttribute('data-play-open'));
+      frame.focus();
+    });
+  });
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      load(tab.getAttribute('data-game-tab'));
+      frame.focus();
+    });
+  });
+  frame.addEventListener('load', function () {
+    if (!dialog.open || !frame.contentDocument) return;
+    // Keyboard events within the game do not bubble to the dialog.
+    frame.contentDocument.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !dialog.open) return;
+      event.preventDefault();
+      dialog.close();
+    }, true);
+  });
+  dialog.querySelector('.play-close').addEventListener('click', function () {
+    dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    frame.removeAttribute('src');
+    if (last) last.focus();
+  });
+})();
+
+</script>
+<script data-mk>window.__MK={"scene": "lattice", "float": ".ledger", "c1": "#0f6b53", "c2": "#b8893a", "ok": "#14946e", "cx": 0.18, "cy": 0.3, "size": 0.45, "alpha": 0.3};
+if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
+/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
+(function () {
+  'use strict';
+  var C = window.__MK || {};
+  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
+  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
+  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var RM = !!(motionPreference && motionPreference.matches);
+  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var doc = document, root = doc.documentElement;
+  var motionCallbacks = [];
+  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
+  function updateMotionPreference(event) {
+    RM = event.matches;
+    motionCallbacks.forEach(function (callback) { callback(); });
+  }
+  if (motionPreference) {
+    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
+    else motionPreference.addListener(updateMotionPreference);
+  }
+  root.style.setProperty('--mk-c1', C.c1);
+  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
+
+  function findHero() {
+    var h = doc.querySelector('h1'); if (!h) return null;
+    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
+    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
+      if (e.getBoundingClientRect().height <= lim) best = e; else break;
+      e = e.parentElement;
+    }
+    return best;
+  }
+  var hero = findHero();
+
+  function initProgress() {
+    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(bar);
+    var tick = false;
+    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
+    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
+  }
+
+  function initHeroIntro() {
+    if (!hero) return;
+    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
+    var seen = [], i = 0;
+    $$(sel, hero).forEach(function (el) {
+      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
+      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
+    });
+    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
+  }
+
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
+    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
+    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
+        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) {
+      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
+      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
+      el.classList.add('mk-rv');
+      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
+      io.observe(el);
+    });
+    if (!FINE) return;
+    $$('.mk-tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (RM) return;
+        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+    motionCallbacks.push(function () {
+      if (!RM) return;
+      $$('.mk-tilt').forEach(function (el) {
+        el.style.removeProperty('--rx');
+        el.style.removeProperty('--ry');
+      });
+    });
+  }
+
+  function initCounters() {
+    if (!('IntersectionObserver' in window)) return;
+    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
+      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
+        leaves.splice(leaves.indexOf(en.target), 1);
+        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
+        el.setAttribute('aria-label', String(n));
+        (function step(now) {
+          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(n * v));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    function applyMotionPreference() {
+      if (RM) io.disconnect();
+      else leaves.forEach(function (el) { io.observe(el); });
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
+  var B = {};
+  B.shield = function () {
+    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
+    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
+    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
+    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
+    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
+    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
+    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
+    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
+    return { n: n, e: e, dn: n.length };
+  };
+  B.arch = function () {
+    var n = [], e = [], R = 1, seg = 16, i;
+    [-.45, .45].forEach(function (z) {
+      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
+      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
+      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
+      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
+    });
+    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
+    var dn = n.length, g = n.length;
+    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
+    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
+    return { n: n, e: e, dn: dn };
+  };
+  B.mask = function () {
+    var P = [], n = [], i, base = [];
+    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
+    n.push([1.25, .1, .4]);
+    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
+  };
+  B.lattice = function () {
+    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
+    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
+      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
+      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
+    }
+    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
+  };
+  B.diff = function () {
+    var P = [], n = [], e = [], i;
+    [-.55, .55].forEach(function (z, pl) {
+      for (i = 0; i < 8; i++) {
+        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
+        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
+      }
+    });
+    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
+    return { n: n, e: e, dn: n.length, polys: P };
+  };
+  B.grid = function () {
+    var n = [], e = [], W = 13, H = 8, x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
+    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
+  };
+  var CFG = {
+    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
+    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
+    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
+    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
+    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
+    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
+  };
+
+  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
+
+  function initScene() {
+    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
+    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
+    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
+    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
+    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
+    var ctx = canvas.getContext('2d'); if (!ctx) return;
+    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
+    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
+    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
+    var frameId;
+    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
+      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
+      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
+      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
+    }
+    function pr(v) {
+      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
+      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
+      return [CX + x1 * S * s, CY + y2 * S * s, s];
+    }
+    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
+    function draw(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
+      if (sc.polys) {
+        sc.polys.forEach(function (p) {
+          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
+          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
+          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
+          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
+          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
+        });
+      }
+      ctx.lineWidth = 1.2;
+      sc.e.forEach(function (ed) {
+        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      var pulse = (t * .32) % 1, dn = sc.dn || 0;
+      for (i = 0; i < dn; i++) {
+        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
+        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
+        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
+        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
+      }
+      if (sc.focus != null) {
+        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
+        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
+      }
+    }
+    function frame(now) {
+      if (RM || stopped) return;
+      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
+      var t = now / 1000;
+      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
+      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
+      if (sc.upd) sc.upd(t);
+      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
+      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
+      draw(t); frameId = requestAnimationFrame(frame);
+    }
+    function staticScene() {
+      if (sc.upd) sc.upd(2.2);
+      ax = cfg.ax; ay = cfg.ay;
+      draw(2.2);
+    }
+    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
+    function applyMotionPreference() {
+      window.__MKstats.rm = RM;
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        last = 0; slow = 0; mx = .5; my = .5;
+        staticScene();
+      } else if (!stopped) {
+        frameId = requestAnimationFrame(frame);
+      }
+    }
+    size();
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+
+  function initFloat() {
+    if (!C.float) return;
+    var el = doc.querySelector(C.float); if (!el) return;
+    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
+    var frameId;
+    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
+    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+    function loop() {
+      if (RM) return;
+      if (vis && !doc.hidden) {
+        cx += (mx - cx) * .08; cy += (my - cy) * .08;
+        var ry = sgn * cx * -2.2, rx = cy * 1.6;
+        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+      frameId = requestAnimationFrame(loop);
+    }
+    function applyMotionPreference() {
+      cancelAnimationFrame(frameId);
+      if (RM) {
+        mx = 0; my = 0; cx = 0; cy = 0;
+        Object.assign(el.style, originalStyle);
+      } else {
+        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
+        loop();
+      }
+    }
+    applyMotionPreference();
+    motionCallbacks.push(applyMotionPreference);
+  }
+
+  function boot() {
+    RM = !!(motionPreference && motionPreference.matches);
+    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
