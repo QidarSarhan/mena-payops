@@ -2,6 +2,10 @@
 
 All notable changes are listed here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.1.1] - 2026-12-08
+
+- Reworded the install status now that the project is published: a live registry install is described as not yet verified in a live agent session, instead of 'unverified until publication'.
+
 ## [0.1.0] - unreleased
 
 First public candidate.

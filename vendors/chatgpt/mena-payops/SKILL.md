@@ -4,7 +4,7 @@ description: Build and review payment-webhook handlers for MENA gateways (Paymob
 license: Apache-2.0
 compatibility: Scripts need Python 3.8+ and the standard library only. No network access required.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: Qidar Sarhan
 ---
 

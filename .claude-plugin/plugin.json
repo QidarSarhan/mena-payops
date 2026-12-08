@@ -1,6 +1,6 @@
 {
   "name": "mena-payops",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build and review payment-webhook handlers for MENA gateways (Paymob Accept, Fawry) with signature verification, replay/idempotency and out-of-order protection, plus Arabic RTL UI linting. Use when integrating or auditing Paymob or Fawry callbacks, debugging an HMAC or signature mismatch, or checking a checkout for RTL problems. راجع webhook الدفع في Paymob أو Fawry، شوف سبب فشل HMAC، امنع تكرار إشعار الدفع، وافحص مشاكل RTL في صفحة الدفع العربية. Not for migration lock reviews, architecture specs, local file masking, schema compatibility proofs, or spreadsheet conversion.",
   "author": {
     "name": "Qidar Sarhan"
