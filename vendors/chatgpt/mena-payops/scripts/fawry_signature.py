@@ -13,7 +13,7 @@ Usage:
   FAWRY_SECURE_KEY=... python3 fawry_signature.py sign   --payload body.json
   ... --order fawryRefNumber,merchantRefNumber,paymentAmount,... (override)
 
-Exit codes: 0 valid, 1 invalid or malformed, 2 usage/config error.
+Exit codes: 0 valid or signed, 1 invalid signature or payload, 2 usage/config error.
 """
 import argparse
 import hashlib
@@ -22,6 +22,8 @@ import json
 import os
 import sys
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+
+MAX_PAYLOAD_BYTES = 1024 * 1024
 
 DEFAULT_ORDER = (
     "fawryRefNumber",
@@ -46,6 +48,7 @@ ALIASES = {
     "paymentRefrenceNumber": ("paymentRefrenceNumber", "paymentReferenceNumber"),
     "fawryRefNumber": ("fawryRefNumber", "referenceNumber"),
 }
+ALIAS_GROUPS = {alias: names for names in ALIASES.values() for alias in names}
 
 
 class FawryError(ValueError):
@@ -85,11 +88,13 @@ def money(value):
 
 
 def _field(payload, name):
-    for key in ALIASES.get(name, (name,)):
-        if key in payload and payload[key] is not None:
-            value = payload[key]
-            break
-    else:
+    values = [payload[key] for key in ALIAS_GROUPS.get(name, (name,)) if key in payload]
+    first = values[0] if values else None
+    if any(type(other) is not type(first) or other != first or
+           str(other) != str(first) for other in values[1:]):
+        raise FawryError("conflicting aliases for field: " + name)
+    value = first if name in ALIASES else payload.get(name)
+    if value is None:
         value = ""
     if name in AMOUNT_FIELDS:
         text = money(value)
@@ -150,11 +155,14 @@ def main(argv=None):
         return 2
     order = tuple(s.strip() for s in args.order.split(",")) if args.order else DEFAULT_ORDER
     try:
-        raw = sys.stdin.read() if args.payload == "-" else None
-        if raw is None:
-            with open(args.payload, encoding="utf-8") as fh:
-                raw = fh.read()
-        payload = _load_json(raw)
+        if args.payload == "-":
+            raw = sys.stdin.buffer.read(MAX_PAYLOAD_BYTES + 1)
+        else:
+            with open(args.payload, "rb") as fh:
+                raw = fh.read(MAX_PAYLOAD_BYTES + 1)
+        if len(raw) > MAX_PAYLOAD_BYTES:
+            raise FawryError("payload exceeds %d bytes" % MAX_PAYLOAD_BYTES)
+        payload = _load_json(raw.decode("utf-8"))
         if args.command == "sign":
             print(compute_signature(payload, key, order))
             return 0

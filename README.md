@@ -118,7 +118,7 @@ Bundles (`mena-payops-skill.zip`, `mena-payops-claude-plugin.zip`, `mena-payops-
 
 ### Agent Plugins 1.0 layout
 
-The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and automatic skill discovery from `skills/mena-payops/SKILL.md`.
+The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and a skill file at `skills/mena-payops/SKILL.md`.
 
 <!-- install:end -->
 

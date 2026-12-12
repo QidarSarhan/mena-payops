@@ -13,7 +13,7 @@ Usage:
 --kind response  : browser redirect GET callback (flat query params, as a JSON object)
 --payload -      : read JSON from stdin
 
-Exit codes: 0 valid, 1 invalid signature or malformed payload, 2 usage/config error.
+Exit codes: 0 valid or signed, 1 invalid signature or payload, 2 usage/config error.
 """
 import argparse
 import hashlib
@@ -22,6 +22,8 @@ import json
 import os
 import sys
 from decimal import Decimal
+
+MAX_PAYLOAD_BYTES = 1024 * 1024
 
 # Order is fixed by Paymob: lexicographic by key path (so it is also sorted).
 # Hardcode it; never rebuild it from whatever keys happen to arrive.
@@ -116,12 +118,13 @@ def build_string(obj, kind="processed"):
             if kind == "processed":
                 value = _dig(obj, field)
             else:
-                for name in _FLAT_ALIASES.get(field, (field,)):
-                    if name in obj:
-                        value = obj[name]
-                        break
-                else:
+                values = [obj[name] for name in _FLAT_ALIASES.get(field, (field,)) if name in obj]
+                if not values:
                     raise KeyError(field)
+                value = values[0]
+                if any(type(other) is not type(value) or other != value or
+                       _norm(other) != _norm(value) for other in values[1:]):
+                    raise PaymobError("conflicting aliases for field: " + field)
         except KeyError:
             raise PaymobError("missing field: " + field) from None
         parts.append(_norm(value))
@@ -153,11 +156,13 @@ def verify(secret, obj, received_hmac, kind="processed"):
 
 def _load(path):
     if path == "-":
-        raw = sys.stdin.read()
+        raw = sys.stdin.buffer.read(MAX_PAYLOAD_BYTES + 1)
     else:
-        with open(path, "r", encoding="utf-8") as fh:
-            raw = fh.read()
-    return extract_obj(_load_json(raw))
+        with open(path, "rb") as fh:
+            raw = fh.read(MAX_PAYLOAD_BYTES + 1)
+    if len(raw) > MAX_PAYLOAD_BYTES:
+        raise PaymobError("payload exceeds %d bytes" % MAX_PAYLOAD_BYTES)
+    return extract_obj(_load_json(raw.decode("utf-8")))
 
 
 def main(argv=None):

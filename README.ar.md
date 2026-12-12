@@ -122,7 +122,7 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 
 ### Agent Plugins 1.0 layout
 
-تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر واكتشاف المهارة تلقائياً من `skills/mena-payops/SKILL.md`.
+تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر وملف المهارة `skills/mena-payops/SKILL.md`.
 
 <!-- install:end -->
 

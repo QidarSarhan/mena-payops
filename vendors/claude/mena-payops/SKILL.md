@@ -24,7 +24,7 @@ Not covered: Tap, Moyasar, ZATCA and Egypt ETA signing. See `references/e-invoic
 ## Workflow for a webhook endpoint
 
 1. **Pick the callback kind.** This package covers two Paymob transaction callback shapes: *processed* (server POST, JSON, nested `obj.*`) and *response* (browser GET, flat query params). Both carry `hmac` as a query parameter. Fawry sends a JSON notification with `messageSignature`.
-2. **Verify before anything else.** Read the raw secret from an environment variable. Reject with 401 on failure. Do no database work, no logging of the payload, and no side effects before this passes.
+2. **Verify before any side effects.** Read the secret from an environment variable. Reject with 401 on failure, including conflicting aliases for signed fields. In downstream logic, use the same signed fields and alias resolution as the verifier.
 3. **Make processing idempotent and monotonic.** Derive a state from the payload, then advance the stored state only forward, inside one transaction or row lock. Dedupe on *(transaction id, state)*, not on transaction id alone, because a void or refund legitimately arrives later for the same id. Refunds are separate transactions with a parent: key them by their own id, not as payments. Write an outbox row in the same transaction as each state change. Pattern: `scripts/ledger.py`. This SQLite example is Paymob-oriented: map Fawry states before use, review conflicting equal ranks, and reconcile child capture with its parent (the child does not promote the parent).
 4. **Return 200 fast.** Put slow work (invoicing, emails, fulfilment) on a queue. Design defensively for duplicate delivery; the review did not establish Paymob or Fawry retry schedules or ordering guarantees.
 5. **Reconcile.** As a conservative design recommendation, confirm status with the gateway inquiry API before fulfilment. Check your current merchant documentation for when callbacks or inquiry should authorize fulfilment; this package does not establish that provider policy.
@@ -40,20 +40,28 @@ Run with `python3 -I` so a stray module in the working directory cannot shadow t
 | `scripts/ledger.py` | Reference idempotency and ordering guard (SQLite); partial: equal-rank conflicts are treated as stale and a child capture does not promote its parent, see limits.md |
 | `scripts/rtl_lint.py` | Flag physical CSS and Tailwind utilities that break RTL |
 
-Examples:
+Run these signature command templates from `skills/mena-payops/`. Set `PAYMOB_HMAC_SECRET` or `FAWRY_SECURE_KEY` in your environment first. Substitute the callback JSON file and, for Paymob, set `HMAC_FROM_QUERY` from the callback query parameter.
 
 ```bash
-PAYMOB_HMAC_SECRET="$SECRET" python3 -I scripts/paymob_hmac.py verify \
-  --kind processed --hmac "$HMAC_FROM_QUERY" --payload body.json
+python3 -I scripts/paymob_hmac.py verify \
+  --kind processed --hmac "$HMAC_FROM_QUERY" --payload /path/to/paymob.json
 
-FAWRY_SECURE_KEY="$KEY" python3 -I scripts/fawry_signature.py verify --payload body.json
-
-python3 -I scripts/rtl_lint.py src/
+python3 -I scripts/fawry_signature.py verify --payload /path/to/fawry.json
 ```
 
-On Windows PowerShell, set the secret first: `$env:PAYMOB_HMAC_SECRET = "..."`, then run `py -3 -I scripts/paymob_hmac.py verify ...`.
+In PowerShell, use the same working directory and set `PAYMOB_HMAC_SECRET` and `HMAC_FROM_QUERY` in the environment before running:
 
-Secrets are read from the environment only, never from arguments. Exit code 0 means valid, 1 invalid or malformed, 2 configuration error.
+```powershell
+py -3 -I scripts/paymob_hmac.py verify --kind processed --hmac "$env:HMAC_FROM_QUERY" --payload 'C:\path\to\paymob.json'
+```
+
+From the repository root, run the bundled RTL demo:
+
+```bash
+python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
+```
+
+The signature tools read secrets from the environment. They exit with 0 after successful verification or signing, 1 for invalid signatures or payloads (including payloads larger than 1 MiB), and 2 for usage or configuration errors. The RTL linter exits with 0 for a clean scan, 1 for findings, and 2 for usage errors, oversized sources (over 1 MiB per file), or paths that escape the input directory.
 
 ## Rules that prevent the usual incidents
 

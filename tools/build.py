@@ -797,7 +797,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+Launch copy for `%(repo)s`. Product facts come from `product.json`.
 
 ## One-line tagline
 
@@ -932,9 +932,9 @@ def gen_install_block(src, lang="en"):
 
     lines += ["", "### Agent Plugins 1.0 layout", ""]
     if lang == "ar":
-        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر واكتشاف المهارة تلقائياً من `skills/%s/SKILL.md`." % n]
+        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر وملف المهارة `skills/%s/SKILL.md`." % n]
     else:
-        lines += ["The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and automatic skill discovery from `skills/%s/SKILL.md`." % n]
+        lines += ["The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and a skill file at `skills/%s/SKILL.md`." % n]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 

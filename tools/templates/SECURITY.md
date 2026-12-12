@@ -3,8 +3,7 @@
 ## Reporting a vulnerability
 
 Use [GitHub private vulnerability reporting](https://github.com/@@REPO@@/security/advisories/new).
-Include the tool you used (Claude Code, Codex,
-Gemini CLI, OpenCode, Copilot, ...), your operating system and Python version, and the smallest input that shows the problem.
+Include the tool you used, your operating system and Python version, and the smallest input that shows the problem.
 
 We aim to acknowledge a report within 7 days and to publish a fix and a note in `CHANGELOG.md` for confirmed issues.
 Only the latest release is supported.
@@ -13,8 +12,8 @@ Only the latest release is supported.
 
 - The scripts under `skills/@@NAME@@/scripts/` use only the Python standard library.
 - They make no network calls, start no processes and run no dynamic code (`eval`, `exec`, `subprocess`).
-  `tests/test_quality.py` fails the build if that changes.
-- They write files only to paths you pass on the command line.
+  `tests/test_quality.py` checks for known source patterns, including disallowed imports and direct calls.
+- Scan directories whose contents you control. The RTL linter checks resolved paths before opening files, so concurrent directory changes can invalidate those checks.
 - A skill is instructions plus scripts that your agent follows. Read `SKILL.md` before installing any skill, ours included.
 
 ## Verifying a download

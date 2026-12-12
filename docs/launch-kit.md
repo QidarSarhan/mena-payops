@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/mena-payops` with the real repository first. Every number below comes from `product.json`.
+Launch copy for `QidarSarhan/mena-payops`. Product facts come from `product.json`.
 
 ## One-line tagline
 

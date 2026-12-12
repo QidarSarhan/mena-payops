@@ -2,17 +2,20 @@
 """Flag physical (left/right) CSS and Tailwind utilities that break RTL layouts.
 
 Usage: python3 rtl_lint.py [--json] PATH [PATH ...]    (files or directories)
-Exit codes: 0 clean, 1 findings, 2 usage error.
+Exit codes: 0 clean, 1 findings, 2 usage or input error.
 Scans .css .scss .less .html .jsx .tsx .vue .svelte. Standard library only.
 Every finding names the logical replacement, for example `ml-4 -> ms-4`.
 """
 import json
 import os
 import re
+import stat
 import sys
+from pathlib import Path
 
 EXTS = (".css", ".scss", ".less", ".html", ".jsx", ".tsx", ".vue", ".svelte")
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next"}
+MAX_SOURCE_BYTES = 1024 * 1024
 SIDE = {"left": "start", "right": "end", "l": "s", "r": "e"}
 CORNER = {"tl": "ss", "tr": "se", "bl": "es", "br": "ee"}
 
@@ -76,16 +79,33 @@ def scan_text(text):
     return findings
 
 
+def _resolve_inside(path, boundary):
+    target = Path(path).resolve(strict=True)
+    try:
+        target.relative_to(boundary)
+    except ValueError:
+        raise ValueError("%s: resolves outside input directory %s" % (path, boundary)) from None
+    return target
+
+
 def iter_files(paths):
     for p in paths:
         if os.path.isfile(p):
-            yield p
+            yield p, _resolve_inside(p, Path(p).parent.resolve(strict=True))
         elif os.path.isdir(p):
+            boundary = Path(p).resolve(strict=True)
             for root, dirs, files in os.walk(p):
                 dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+                for d in dirs[:]:
+                    path = Path(root, d)
+                    target = _resolve_inside(path, boundary)
+                    # Do not traverse links or junctions, including internal cycles.
+                    if path.is_symlink() or target != Path(root).resolve(strict=True) / d:
+                        dirs.remove(d)
                 for f in sorted(files):
                     if f.endswith(EXTS):
-                        yield os.path.join(root, f)
+                        path = os.path.join(root, f)
+                        yield path, _resolve_inside(path, boundary)
         else:
             raise FileNotFoundError(p)
 
@@ -105,10 +125,15 @@ def main(argv=None):
         return 2
     results = []
     try:
-        for path in iter_files(paths):
+        for path, target in iter_files(paths):
             try:
-                with open(path, encoding="utf-8") as fh:
-                    text = fh.read()
+                if not stat.S_ISREG(target.stat().st_mode):
+                    raise ValueError("%s: expected a regular file" % path)
+                with target.open("rb") as fh:
+                    raw = fh.read(MAX_SOURCE_BYTES + 1)
+                if len(raw) > MAX_SOURCE_BYTES:
+                    raise ValueError("%s: source exceeds %d bytes" % (path, MAX_SOURCE_BYTES))
+                text = raw.decode("utf-8")
             except (OSError, UnicodeDecodeError) as exc:
                 print("%s: skipped (%s)" % (path, exc.__class__.__name__), file=sys.stderr)
                 continue
@@ -117,6 +142,9 @@ def main(argv=None):
                 results.append(f)
     except FileNotFoundError as exc:
         print("rtl_lint: no such file or directory: %s" % exc, file=sys.stderr)
+        return 2
+    except (OSError, ValueError, RuntimeError) as exc:
+        print("rtl_lint: %s" % exc, file=sys.stderr)
         return 2
     if as_json:
         print(json.dumps({"findings": results, "count": len(results)}, ensure_ascii=False, indent=2))
