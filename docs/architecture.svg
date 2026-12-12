@@ -26,46 +26,50 @@
 <text x="60" y="556" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">dist/ zips with SHA256SUMS, built reproducibly</text>
 <rect x="750" y="100" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <circle cx="772" cy="121" r="7" fill="#94a3b8"/>
-<text x="792" y="127" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude/</text>
-<text x="1146" y="127" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude.ai</text>
-<rect x="750" y="152" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
-<circle cx="772" cy="173" r="7" fill="#0b6e4f"/>
-<text x="792" y="179" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude-code/</text>
-<text x="1146" y="179" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude Code</text>
-<rect x="750" y="204" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="772" cy="225" r="7" fill="#94a3b8"/>
-<text x="792" y="231" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/chatgpt/</text>
-<text x="1146" y="231" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">ChatGPT</text>
-<rect x="750" y="256" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
-<circle cx="772" cy="277" r="7" fill="#0b6e4f"/>
-<text x="792" y="283" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/codex/</text>
-<text x="1146" y="283" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenAI Codex</text>
-<rect x="750" y="308" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="772" cy="329" r="7" fill="#94a3b8"/>
-<text x="792" y="335" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini/</text>
-<text x="1146" y="335" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini</text>
-<rect x="750" y="360" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
-<circle cx="772" cy="381" r="7" fill="#0b6e4f"/>
-<text x="792" y="387" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini-cli/</text>
-<text x="1146" y="387" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini CLI</text>
+<text x="792" y="127" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/cursor/</text>
+<text x="1146" y="127" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Cursor</text>
+<rect x="750" y="152" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="173" r="7" fill="#94a3b8"/>
+<text x="792" y="179" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude/</text>
+<text x="1146" y="179" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude.ai</text>
+<rect x="750" y="204" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="225" r="7" fill="#0b6e4f"/>
+<text x="792" y="231" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/claude-code/</text>
+<text x="1146" y="231" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Claude Code</text>
+<rect x="750" y="256" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="277" r="7" fill="#94a3b8"/>
+<text x="792" y="283" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/chatgpt/</text>
+<text x="1146" y="283" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">ChatGPT</text>
+<rect x="750" y="308" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="329" r="7" fill="#0b6e4f"/>
+<text x="792" y="335" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/codex/</text>
+<text x="1146" y="335" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenAI Codex</text>
+<rect x="750" y="360" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="381" r="7" fill="#94a3b8"/>
+<text x="792" y="387" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini/</text>
+<text x="1146" y="387" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini</text>
 <rect x="750" y="412" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
 <circle cx="772" cy="433" r="7" fill="#0b6e4f"/>
-<text x="792" y="439" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/opencode/</text>
-<text x="1146" y="439" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenCode</text>
+<text x="792" y="439" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/gemini-cli/</text>
+<text x="1146" y="439" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Gemini CLI</text>
 <rect x="750" y="464" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
 <circle cx="772" cy="485" r="7" fill="#0b6e4f"/>
-<text x="792" y="491" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/github-copilot/</text>
-<text x="1146" y="491" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">GitHub Copilot</text>
+<text x="792" y="491" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/opencode/</text>
+<text x="1146" y="491" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">OpenCode</text>
 <rect x="750" y="516" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
 <circle cx="772" cy="537" r="7" fill="#0b6e4f"/>
-<text x="792" y="543" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/skills-cli/</text>
-<text x="1146" y="543" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">skills CLI</text>
-<rect x="750" y="568" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="772" cy="589" r="7" fill="#94a3b8"/>
-<text x="792" y="595" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/antigravity/</text>
-<text x="1146" y="595" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Google Antigravity</text>
+<text x="792" y="543" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/github-copilot/</text>
+<text x="1146" y="543" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">GitHub Copilot</text>
+<rect x="750" y="568" width="410" height="42" rx="10" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5"/>
+<circle cx="772" cy="589" r="7" fill="#0b6e4f"/>
+<text x="792" y="595" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/skills-cli/</text>
+<text x="1146" y="595" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">skills CLI</text>
+<rect x="750" y="620" width="410" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="772" cy="641" r="7" fill="#94a3b8"/>
+<text x="792" y="647" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/antigravity/</text>
+<text x="1146" y="647" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Google Antigravity</text>
 <circle cx="60" cy="620" r="7" fill="#0b6e4f"/>
 <text x="78" y="625" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">installed and listed by the real tool in our checks</text>
 <circle cx="60" cy="650" r="7" fill="#94a3b8"/>
-<text x="78" y="655" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">paths from the vendor's documentation, not run here</text>
+<text x="78" y="655" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">paths from vendor documentation</text>
 </svg>

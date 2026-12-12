@@ -5,13 +5,14 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 
 | Tool | Folder | Checked |
 |---|---|---|
+| Cursor | `cursor/` | vendor docs only |
 | Claude.ai (web, desktop, mobile) | `claude/` | vendor docs only |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | Local build and layout checks only; live installation unverified. |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | ChatGPT (web, desktop, mobile) | `chatgpt/` | vendor docs only |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Local build and layout checks only; live installation unverified. |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | Gemini (web and app, Gems) | `gemini/` | vendor docs only |
-| Gemini CLI | `gemini-cli/` | Local build and layout checks only; live installation unverified. |
-| OpenCode | `opencode/` | Local build and layout checks only; live installation unverified. |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Local build and layout checks only; live installation unverified. |
-| skills CLI (skills.sh) | `skills-cli/` | Local build and layout checks only; live installation unverified. |
+| Gemini CLI | `gemini-cli/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| OpenCode | `opencode/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| skills CLI (skills.sh) | `skills-cli/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | Google Antigravity (IDE, app, CLI) | `antigravity/` | vendor docs only |

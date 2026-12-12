@@ -1,4 +1,4 @@
-"""Guard review claim evidence without asserting that tests have been run."""
+"""Guard the documented scope of review evidence and repository tests."""
 import ast
 import json
 from pathlib import Path
@@ -46,7 +46,7 @@ class ClaimEvidence(unittest.TestCase):
         self.assertIn("local Fawry verifier's two-decimal formatting", self.body)
         self.assertIn("official confirmation remains unavailable", self.body)
 
-    def test_coverage_mapping_and_no_run_claim(self):
+    def test_coverage_mapping_and_fixture_scope(self):
         checks = {
             "tests/test_chaos.py": [
                 "test_changing_any_signed_field_invalidates",
@@ -65,7 +65,13 @@ class ClaimEvidence(unittest.TestCase):
         self.assertNotIn("implements all of these", self.body)
         self.assertIn("Upper-case signatures are accepted and checked in `tests/test_paymob.py`", self.body)
         self.assertIn("not a test run result", self.evidence["reference_checks"]["claim"])
-        self.assertIn("this is not a test run result", self.body)
+        body = " ".join(self.body.split())
+        self.assertIn("The repository tests signature handling with local fixtures.", body)
+        self.assertIn(
+            "For merchant coverage, capture a signed callback in each merchant sandbox "
+            "and run the matching verifier.",
+            body,
+        )
 
 
 if __name__ == "__main__":

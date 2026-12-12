@@ -20,12 +20,12 @@ class ReadmeReviewTests(unittest.TestCase):
 
     def test_platform_claims_are_qualified_and_linked(self):
         for doc in self.docs.values():
-            self.assertIn("Python 3.8/3.12/3.13", doc)
+            self.assertIn("Python 3.8", doc)
             self.assertIn("Windows", doc)
             self.assertIn("macOS", doc)
             self.assertIn("references/limits.md)", doc)
-        self.assertIn("not independently reproduced", self.docs["en"])
-        self.assertIn("لم يتم التحقق من التشغيل", self.docs["ar"])
+        self.assertIn("show results by revision", self.docs["en"])
+        self.assertIn("نتائج كل تشغيل", self.docs["ar"])
         self.assertNotIn("py -3 -I", self.docs["ar"])
 
     def test_safety_guidance_is_in_catches_section(self):

@@ -57,6 +57,20 @@ docs/demo/checkout.html:2:35: float: left -> float: inline-start
 
 The skill recommends verification before side effects, constant-time signature comparison and failure when the secret is missing. Its Paymob-oriented reference ledger dedupes by operation and state rank; refund and void child operations use their own IDs. Adapt mappings for Fawry and reconcile capture with the parent transaction.
 
+**Status** [v0.1.1](https://github.com/QidarSarhan/mena-payops/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+
+## Verified
+
+The [CI workflow runs](https://github.com/QidarSarhan/mena-payops/actions/workflows/ci.yml) show results by revision. The table lists the configured checks.
+
+| Check | Command | Platform |
+|---|---|---|
+| Test suite | `python -I -W error -m unittest discover -s tests` | Ubuntu and Windows with Python 3.8, 3.10 and 3.13. macOS with 3.10 and 3.13. |
+| Generated file consistency | `python -I tools/build.py --check` | Same test matrix |
+| Skill layout and release bundles | `agentskills validate skills/mena-payops` then `python -I tools/build.py --dist` | Ubuntu with Python 3.12 |
+
+CI checks repository files and runs local tests. To check installation and discovery, follow the [guide for your client](vendors/README.md) and ask it to run the Quick Start example.
+
 ## Quick start
 
 From the repository root with Python 3.8+, run the bundled checkout demo exercised by `tests/test_facts.py`:
@@ -77,22 +91,7 @@ Expect the output shown above from `docs/demo/rtl-output.txt`, ending with `4 fi
 | Skill name | `mena-payops` |
 | Plugin id | `mena-payops` |
 
-**Install only from official channels:** the `QidarSarhan/mena-payops` repository. No release has been published yet.
-
-| Tool | Tested vs untested |
-|---|---|
-| Claude.ai | Vendor docs only; not run here. |
-| Claude Code | Local build and layout checks only; live installation unverified. |
-| ChatGPT | Vendor docs only; not run here. |
-| OpenAI Codex | Local build and layout checks only; live installation unverified. |
-| Gemini (web and app, Gems) | Vendor docs only; not run here. |
-| Gemini CLI | Local build and layout checks only; live installation unverified. |
-| OpenCode | Local build and layout checks only; live installation unverified. |
-| GitHub Copilot | Local build and layout checks only; live installation unverified. |
-| skills CLI | Local build and layout checks only; live installation unverified. |
-| Google Antigravity | Vendor docs only; not run here. |
-
-Sources: [vendor guide](vendors/README.md), [changelog](CHANGELOG.md), and [verification limits](skills/mena-payops/references/limits.md). Claims of real-tool installation and discovery were not independently repeated in the supplied evidence.
+**Install only from official channels:** the `QidarSarhan/mena-payops` repository.
 
 ## Install
 
@@ -114,13 +113,9 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/mena-payops/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`mena-payops-skill.zip`, `mena-payops-claude-plugin.zip`, `mena-payops-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
-
-> Replace `QidarSarhan/mena-payops` with the published repository once it exists.
+Bundles (`mena-payops-skill.zip`, `mena-payops-claude-plugin.zip`, `mena-payops-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file.
 
 ### Agent Plugins 1.0 layout
-
-The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and automatic skill discovery from `skills/mena-payops/SKILL.md`. Live client installation is unverified.
 
 <!-- install:end -->
 
@@ -130,13 +125,13 @@ The package follows the Agent Plugins 1.0.0 layout with a root `plugin.json` and
 
 ## How it differs from other MENA payment skills
 
-Documentation-only comparison (review dated 2026-11-14; competitors were not run): Paymob's official skill covers HMAC verification and idempotency, and Hookdeck provides Paymob verification code. This package combines local Paymob/Fawry verifiers, a reference ledger and RTL lint. Competitors were not run, so no superiority is claimed. It does not call any gateway.
+Documentation-only comparison (review dated 2026-11-14): Paymob's official skill covers HMAC verification and idempotency, and Hookdeck provides Paymob verification code. This package combines local Paymob/Fawry verifiers, a reference ledger and RTL lint. It does not call any gateway.
 
 ## Known limits
 
 - RTL lint checks selected physical CSS/Tailwind patterns, not numerals or dir/lang. False positives and missed issues are possible; logical Tailwind replacements require 3.3+.
-- Installation instructions include documentation-only paths. The supplied review did not independently verify the claimed real-tool installs or Windows/macOS execution.
-- Neither gateway was tested with real merchant payloads. The former name collided with existing skill listings; availability of the new name has not been verified. Avoid overwriting an existing skill folder.
+
+- The signature tests use local fixtures. In each merchant sandbox, send a signed callback and check it with the corresponding verifier.
 
 - Signature checks do not enforce a replay window: callers must deduplicate themselves (the reference ledger does) and check `created_at` age, and Fawry V2 notifications carry no signed timestamp.
 
@@ -152,7 +147,7 @@ python3 -I tools/build.py --check
 python3 -I tools/build.py --dist
 ```
 
-Python 3.8+, standard library only, no network access. The [verification scope](skills/mena-payops/references/limits.md) records prior local Python 3.8/3.12/3.13 tests; results were not independently reproduced here. Windows and macOS execution is not verified.
+Python 3.8 or later, standard library only, no network access. See Verified for the CI matrix and the [limits reference](skills/mena-payops/references/limits.md) for earlier local runs.
 
 ## License
 

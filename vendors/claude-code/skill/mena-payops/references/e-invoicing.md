@@ -27,7 +27,7 @@ Points to confirm against the ETA SDK documentation:
 - Documents are submitted as JSON, signed with a certificate (typically held on a hardware token), using the authority's signing scheme.
 - Items use the authority's item coding standard (GS1 or EGS).
 - Submission returns identifiers per document; poll for the final status and keep the long identifier for later references.
-- Confirm how credit and debit notes must reference the original document; this relationship was not verified in the reviewed ETA source.
+- Confirm original-document reference fields for credit and debit notes in current ETA documentation and submit a sample of each in the ETA test environment.
 
 ## What to ask a user before writing code here
 

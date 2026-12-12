@@ -101,7 +101,7 @@
     "Fawry V2 field order has one secondary source, no official confirmation or gateway sandbox test; confirm with your merchant documentation or pass --order.",
     "The SQLite ledger is Paymob-oriented. Map Fawry states before use. Conflicting equal-rank updates are ignored as stale, and a child capture leaves its parent's state unchanged.",
     "RTL regex lint can miss issues or flag intentional code and checks neither numerals nor dir/lang; Tailwind replacements need 3.3+.",
-    "No gateway calls or whole-flow audit. Gateway sandbox and installation claims are not independently verified; name availability has not been verified; avoid collisions with existing listings and do not overwrite an existing skill folder."
+    "Tests cover local fixtures and packaging. Check merchant callback verification with a signed fixture from each sandbox. Follow the vendor guide and run the checkout demo to check discovery in your agent."
   ],
   "story": {
     "problem": "Payment handlers need signature checks and duplicate-event guards; stale-event handling is a defensive design, not a verified Paymob or Fawry delivery guarantee.",

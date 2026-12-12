@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 956" width="1280" height="956" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 935" width="1280" height="935" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">MENA PayOps at a glance</title>
 <desc id="d">Paymob and Fawry webhook checks plus Arabic RTL lint. Numbers: 4 standard-library scripts; 13 RTL lint rules; 0 runtime dependencies.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1280" height="956" fill="#182a24"/>
+<rect width="1280" height="935" fill="#182a24"/>
 <text x="60" y="84" font-size="52" font-weight="800" fill="#fff7e4" text-anchor="start">MENA PayOps</text>
 <text x="60" y="126" font-size="24" font-weight="400" fill="#ede3c8" text-anchor="start">Paymob and Fawry webhook checks plus Arabic RTL lint</text>
 <rect x="60" y="160" width="373" height="136" rx="12" fill="#083f33" stroke="#083f33" stroke-width="1.5"/>
@@ -55,11 +55,10 @@
 <text x="84" y="739" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">RTL regex lint can miss issues or flag intentional code and checks neither numerals nor dir/lang; Tailwind</text>
 <text x="84" y="761" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">replacements need 3.3+.</text>
 <circle cx="68" cy="734" r="4" fill="#2bd576"/>
-<text x="84" y="789" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">No gateway calls or whole-flow audit. Gateway sandbox and installation claims are not independently verified;</text>
-<text x="84" y="810" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">name availability has not been verified; avoid collisions with existing listings and do not overwrite an</text>
-<text x="84" y="832" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">existing skill folder.</text>
+<text x="84" y="789" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">Tests cover local fixtures and packaging. Check merchant callback verification with a signed fixture from each</text>
+<text x="84" y="810" font-size="16" font-weight="400" fill="#ede3c8" text-anchor="start">sandbox. Follow the vendor guide and run the checkout demo to check discovery in your agent.</text>
 <circle cx="68" cy="784" r="4" fill="#2bd576"/>
-<text x="60" y="891" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
-<text x="60" y="909" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
-<text x="60" y="932" font-size="13" font-weight="600" fill="#fff7e4" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+<text x="60" y="870" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">Works with: Cursor · Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini</text>
+<text x="60" y="888" font-size="13" font-weight="400" fill="#ede3c8" text-anchor="start">CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="911" font-size="13" font-weight="600" fill="#fff7e4" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
 </svg>

@@ -57,6 +57,20 @@ docs/demo/checkout.html:2:35: float: left -> float: inline-start
 
 توصي المهارة بالتحقق قبل الآثار الجانبية، ومقارنة التوقيعات بزمن ثابت، ورفض السر الناقص. يمنع الدفتر المرجعي الموجّه إلى Paymob التكرار بحسب العملية ورتبة الحالة؛ تستخدم عمليات استرداد الأموال (refund) وإلغاء العملية (void) الابنة معرّفاتها الخاصة. كيّف حالات Fawry وطابق تحصيل المبلغ (capture) مع المعاملة الأصلية.
 
+**الحالة** [v0.1.1](https://github.com/QidarSarhan/mena-payops/releases) وفق وسوم المستودع. راجع [سجل التغييرات](CHANGELOG.md).
+
+## التحقق
+
+تعرض [سجلات CI](https://github.com/QidarSarhan/mena-payops/actions/workflows/ci.yml) نتائج كل تشغيل. يوضح الجدول الفحوص المعرّفة في سير العمل.
+
+| الفحص | الأمر | المنصة |
+|---|---|---|
+| الاختبارات | `python -I -W error -m unittest discover -s tests` | Ubuntu وWindows مع Python 3.8 و3.10 و3.13، وmacOS مع 3.10 و3.13 |
+| تطابق الملفات المولّدة | `python -I tools/build.py --check` | مصفوفة الاختبارات نفسها |
+| بنية المهارة وحزم الإصدار | `agentskills validate skills/mena-payops` ثم `python -I tools/build.py --dist` | Ubuntu مع Python 3.12 |
+
+لاختبار التثبيت الفعلي، اتبع [دليل أداتك](vendors/README.md) واطلب منها تشغيل مثال البدء السريع. يقتصر CI على ملفات المستودع والاختبارات المحلية.
+
 ## بداية سريعة
 
 من جذر المستودع، شغّل فحص مثال صفحة الدفع المضمّن، كما في `tests/test_facts.py` الموجود في المستودع خارج حزمة المهارة، باستخدام بايثون 3.8 فأحدث:
@@ -77,22 +91,7 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 | اسم المهارة | `mena-payops` |
 | معرّف الإضافة | `mena-payops` |
 
-**ثبّت من القنوات الرسمية فقط:** المستودع `QidarSarhan/mena-payops`. لم يُنشر إصدار بعد.
-
-| الأداة | نطاق الاختبار |
-|---|---|
-| Claude.ai | وثائق المورّد فقط؛ لم تُشغّل هنا. |
-| Claude Code | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| ChatGPT | وثائق المورّد فقط؛ لم تُشغّل هنا. |
-| OpenAI Codex | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| Gemini (web and app, Gems) | وثائق المورّد فقط؛ لم تُشغّل هنا. |
-| Gemini CLI | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| OpenCode | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| GitHub Copilot | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| skills CLI | اقتصرت الفحوص المحلية على البناء والتخطيط؛ ولم يُتحقق من التثبيت الفعلي. |
-| Google Antigravity | وثائق المورّد فقط؛ لم تُشغّل هنا. |
-
-المصادر: [دليل الأدوات](vendors/README.md)، و[سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)، و[حدود التحقق](skills/mena-payops/references/limits.md). لم تُكرر المراجعة المرفقة بصورة مستقلة ادعاءات التثبيت والاكتشاف بالأدوات الفعلية.
+**ثبّت من القنوات الرسمية فقط:** المستودع `QidarSarhan/mena-payops`.
 
 ## التثبيت
 
@@ -111,6 +110,7 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 | Gemini CLI | `gemini extensions install https://github.com/QidarSarhan/mena-payops`, or unzip the skill into `.gemini/skills/` |
 | OpenCode | unzip `mena-payops-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `mena-payops-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
+| Cursor | copy the skill folder to `.cursor/skills/mena-payops/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/mena-payops/` or `~/.gemini/config/skills/mena-payops/` |
 | skills CLI | `npx skills add QidarSarhan/mena-payops` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/mena-payops/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
@@ -118,11 +118,11 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 
 </div>
 
-يمكن إنشاء الحزم (`mena-payops-skill.zip` و`mena-payops-claude-plugin.zip` و`mena-payops-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`. لم يُنشر إصدار بعد.
+يمكن إنشاء الحزم (`mena-payops-skill.zip` و`mena-payops-claude-plugin.zip` و`mena-payops-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`.
 
 ### Agent Plugins 1.0 layout
 
-تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر واكتشاف المهارة تلقائياً من `skills/mena-payops/SKILL.md`. تثبيت الحزمة في عميل فعلي غير متحقق منه.
+تتبع الحزمة تخطيط Agent Plugins 1.0.0 بملف `plugin.json` في الجذر واكتشاف المهارة تلقائياً من `skills/mena-payops/SKILL.md`.
 
 <!-- install:end -->
 
@@ -132,15 +132,13 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 
 ## مقارنة النطاق
 
-مقارنة مبنية على الوثائق فقط (مراجعة بتاريخ 2026-11-14؛ دون تشغيل أدوات المنافسين): مهارة Paymob الرسمية تغطي HMAC ومنع التكرار، وتوفر Hookdeck شيفرة تحقق من Paymob. تجمع هذه الحزمة فاحصات Paymob وFawry المحلية ودفترًا مرجعيًا وفحص RTL. لم تُشغّل أدوات المنافسين، فلا ندّعي التفوق عليها. لا تتصل الحزمة بأي بوابة.
-
-
+مقارنة مبنية على الوثائق فقط (مراجعة بتاريخ 2026-11-14): مهارة Paymob الرسمية تغطي HMAC ومنع التكرار، وتوفر Hookdeck شيفرة تحقق من Paymob. تجمع هذه الحزمة فاحصات Paymob وFawry المحلية ودفترًا مرجعيًا وفحص RTL. لا تتصل الحزمة بأي بوابة.
 
 ## حدود معروفة
 
 - يفحص RTL أنماطًا محددة من CSS وTailwind الفيزيائي، ولا يفحص الأرقام أو سمتَي الاتجاه واللغة (dir/lang). قد يصدر تنبيهات خاطئة أو يفوّت مشكلات؛ تتطلب بدائل Tailwind المنطقية الإصدار 3.3 فأحدث.
-- تشمل تعليمات التثبيت مسارات موثّقة فقط. لم تتحقق المراجعة المرفقة بصورة مستقلة من ادعاءات التثبيت بالأدوات الفعلية أو التشغيل على Windows وmacOS.
-- لم تُختبر أي من البوابتين ببيانات تاجر حقيقية. تعارض الاسم السابق مع مهارات منشورة؛ لم يُتحقق من توفر الاسم الجديد. تجنّب الكتابة فوق مجلد مهارة موجود.
+
+- تستخدم اختبارات التوقيع أمثلة محلية. تحقق من إشعار موقّع لكل بوابة في البيئة التجريبية لحساب التاجر.
 
 - لا تفرض فحوص التوقيع نافذة لإعادة التشغيل: يجب على المتصل منع التكرار بنفسه (يفعل ذلك الدفتر المرجعي) والتحقق من عمر `created_at`، وإشعارات Fawry V2 لا تحمل طابعًا زمنيًا موقّعًا.
 
@@ -156,7 +154,7 @@ python3 -I tools/build.py --check
 python3 -I tools/build.py --dist
 ```
 
-بايثون 3.8 فأحدث، والمكتبة القياسية فقط، بلا اتصال بالشبكة. يسجّل [نطاق التحقق](skills/mena-payops/references/limits.md) اختبارات محلية سابقة على Python 3.8/3.12/3.13؛ لم تُعد نتائجها بصورة مستقلة هنا. لم يتم التحقق من التشغيل على Windows وmacOS.
+بايثون 3.8 فأحدث، والمكتبة القياسية فقط، بلا اتصال بالشبكة. راجع جدول التحقق و[دليل الحدود](skills/mena-payops/references/limits.md) للاختبارات السابقة.
 
 ## الرخصة
 

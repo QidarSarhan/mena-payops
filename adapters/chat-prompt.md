@@ -12,7 +12,7 @@ Rules for chat mode:
 
 # MENA PayOps
 
-Reference building blocks for webhook verification; not verified with real Paymob or Fawry merchant payloads. Every script is standard-library Python; source checks live in the repository in `tests/test_paymob.py`, outside the skill bundle, alongside `tests/test_fawry.py`, `tests/test_chaos.py` and `tests/test_rtl_lint.py`. See `product.json` evidence for their scope; this is not a test run result.
+The repository tests signature handling with local fixtures. For merchant coverage, capture a signed callback in each merchant sandbox and run the matching verifier. Every script is standard-library Python; source checks live in the repository in `tests/test_paymob.py`, outside the skill bundle, alongside `tests/test_fawry.py`, `tests/test_chaos.py` and `tests/test_rtl_lint.py`. See `product.json` for fixture and test scope.
 
 ## When to use
 
