@@ -26,6 +26,19 @@ def _read(rel):
         return fh.read()
 
 
+def _exists_with_exact_case(base, relative_path):
+    path = base
+    try:
+        for component in relative_path.split("/"):
+            if component not in ("", ".", "..") and component not in os.listdir(path):
+                return False
+            path = os.path.join(path, component)
+        os.stat(path)
+    except OSError:
+        return False
+    return True
+
+
 class GeneratedFilesTest(unittest.TestCase):
     def test_generated_files_are_in_sync(self):
         out = subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "build.py"), "--check"],
@@ -165,7 +178,7 @@ class SkillSelfContainedTest(unittest.TestCase):
         body = SRC["body"]
         refs = set(re.findall(r"`((?:scripts|references|assets|examples|agents)/[^`\s]+)`", body))
         self.assertTrue(refs, "SKILL.md should point to its bundled files")
-        missing = [r for r in sorted(refs) if not os.path.exists(os.path.join(SKILL, r.rstrip("/")))]
+        missing = [r for r in sorted(refs) if not _exists_with_exact_case(SKILL, r.rstrip("/"))]
         self.assertEqual(missing, [])
 
     def test_skill_never_tells_the_agent_to_run_repo_only_files(self):

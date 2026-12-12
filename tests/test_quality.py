@@ -41,6 +41,19 @@ def _read(path):
         return fh.read()
 
 
+def _exists_with_exact_case(base, relative_path):
+    path = base
+    try:
+        for component in relative_path.split("/"):
+            if component not in ("", ".", "..") and component not in os.listdir(path):
+                return False
+            path = os.path.join(path, component)
+        os.stat(path)
+    except OSError:
+        return False
+    return True
+
+
 def _rel(path):
     return os.path.relpath(path, REPO).replace(os.sep, "/")
 
@@ -261,7 +274,8 @@ class RepositoryHygiene(unittest.TestCase):
         for readme in ("README.md", "README.ar.md"):
             text = _read(os.path.join(REPO, readme))
             for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", text):
-                self.assertTrue(os.path.exists(os.path.join(REPO, target.split("#")[0])), "%s -> %s" % (readme, target))
+                self.assertTrue(_exists_with_exact_case(REPO, target.split("#")[0]),
+                                "%s -> %s" % (readme, target))
 
 
 class ClaimsMatchTheCode(unittest.TestCase):
