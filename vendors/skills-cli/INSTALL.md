@@ -4,8 +4,8 @@
 Status: Repository file layout only. Follow the install steps below and ask the client to run the README example.
 
 1. `npx skills add QidarSarhan/mena-payops --skill mena-payops` installs the skill into whichever agents the CLI detects on your machine.
-2. There is nothing to copy from this folder; it exists so every tool has one place to look.
+2. The CLI downloads the skill directly. You do not need to copy files from this folder.
 
-Note: Needs the repository to be published on GitHub first.
+Note: The install command requires access to the repository on GitHub.
 
 Scripts need Python 3.8+ (standard library only). Windows: `py -3 -I`; macOS/Linux: `python3 -I`.

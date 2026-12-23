@@ -12,8 +12,6 @@ Initial tagged version.
 
 - Added generated Agent Plugins 1.0.0 root manifest and layout documentation.
 
-- Renamed from mena-payments to mena-payops before first public release.
-
 - Added Agent Skills layout. CI defines an Agent Skills validator job.
 - One folder per AI tool in `vendors/`: Claude.ai, Claude Code, ChatGPT, Codex, Gemini, Gemini CLI, OpenCode, GitHub Copilot, skills CLI, Antigravity.
 - Windows invocation guidance (`py -3`) and console-safe output.

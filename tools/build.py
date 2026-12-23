@@ -344,8 +344,8 @@ VENDORS = [
                "Copilot CLI: run `copilot skill list` and check that `{name}` is listed."]},
     {"dir": "skills-cli", "title": "skills CLI (skills.sh)", "layout": "none", "status": "tested",
      "steps": ["`npx skills add {repo} --skill {name}` installs the skill into whichever agents the CLI detects on your machine.",
-               "There is nothing to copy from this folder; it exists so every tool has one place to look."],
-     "note": "Needs the repository to be published on GitHub first."},
+               "The CLI downloads the skill directly. You do not need to copy files from this folder."],
+     "note": "The install command requires access to the repository on GitHub."},
     {"dir": "antigravity", "title": "Google Antigravity (IDE, app, CLI)", "layout": "skill", "status": "docs",
      "steps": ["Copy `{name}` to `.agents/skills/{name}` in your workspace (the older `.agent/skills/` still works).",
                "For all workspaces copy it to `~/.gemini/config/skills/{name}` (Windows: `%USERPROFILE%\\.gemini\\config\\skills\\{name}`; the older `~/.gemini/antigravity/skills/` is still read).",
@@ -623,7 +623,7 @@ def gen_social_svg(src):
     return o + "</svg>\n"
 
 
-# ---------------------------------------------------------------- story, animation, SEO, launch kit
+# ---------------------------------------------------------------- diagrams, repository description and example posts
 
 def seo_topics(src):
     out = []

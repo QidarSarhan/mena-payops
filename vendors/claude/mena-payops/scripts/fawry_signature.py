@@ -3,10 +3,10 @@
 
 Standard library only. The secure key is read from an environment variable.
 
-IMPORTANT: the default field order below comes from secondary sources
-(open-source validators that agree with each other), not from a Fawry page we
-could fetch. Confirm it against the notification section of your own Fawry
-merchant documentation and, if it differs, pass --order. See references/fawry.md.
+The default field order comes from one third-party validator,
+appssquare/payment-validator 1.1.0. It lacks official confirmation.
+Check the notification section of your Fawry merchant documentation
+and pass --order if it differs. See references/fawry.md.
 
 Usage:
   FAWRY_SECURE_KEY=... python3 fawry_signature.py verify --payload body.json

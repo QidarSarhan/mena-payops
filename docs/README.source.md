@@ -135,7 +135,7 @@ Documentation-only comparison as of 2026-11-14. Paymob's official skill covers H
 
 - Signature checks do not enforce a replay window: callers must deduplicate themselves (the reference ledger does) and check `created_at` age, and Fawry V2 notifications carry no signed timestamp.
 
-- Fawry's field order for the V2 signature comes from secondary sources and is not confirmed against an official sandbox. Test with your merchant account, or pass `--order` to override.
+- The Fawry V2 signature field order comes from [one third-party validator](skills/mena-payops/references/fawry.md) and has not been confirmed in an official sandbox. Test with your merchant account, or pass `--order` to override.
 - The SQLite ledger is Paymob-oriented. Map Fawry states before use. Conflicting equal-rank updates are ignored as stale, and a child capture leaves its parent's state unchanged.
 - A clean run is not a security audit of your payment flow.
 
