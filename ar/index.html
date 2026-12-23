@@ -15,8 +15,8 @@
 <meta property="og:description" content="تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.">
 <meta property="og:url" content="https://qidarsarhan.github.io/mena-payops/ar/">
 <meta property="og:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MENA PayOps">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20color%3D%22%2307533f%22%20role%3D%22img%22%3E%3Ctitle%3EMENA%20PayOps%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M38%206%2070%2042%2038%2078%206%2042Z%20M14%2033%2038%2060%2062%2033%20M14%2051%2038%2024%2062%2051%22%2F%3E%3Cpath%20d%3D%22M22%2051h8l16-18h8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2251%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2233%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"MENA PayOps","description":"تحقّق محليًا من توقيعات Webhook لدى Paymob وFawry، وكيّف سجل المدفوعات المرجعي، وافحص تخطيط صفحة الدفع العربية.","url":"https://qidarsarhan.github.io/mena-payops/ar/","programmingLanguage":"Python","inLanguage":"ar"}</script>
@@ -469,7 +469,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
     <div class="actions"><a class="button primary" href="#install">جهّز وكيلك</a><a class="button" href="#catch">شاهد نتيجة الفحص</a><a class="button" href="#play">جرّب اللعبة في دقيقتين</a></div>
 </div>
 <figure class="ledger" id="catch" aria-labelledby="ledger-title"><div class="ledger-sheet">
-<div class="ledger-title" id="ledger-title"><span class="recorded-dot" aria-hidden="true"></span>نتيجة مسجّلة لفحص واجهة الدفع</div>
+<div class="ledger-title" id="ledger-title"><span class="recorded-dot" aria-hidden="true"></span>فحص واجهة الدفع المسجّل · شغّل الأمر من المجلد الرئيسي للمستودع</div>
 <pre dir="ltr"><code>python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html</code></pre>
 <table dir="ltr" aria-labelledby="ledger-title"><thead><tr><th scope="col" dir="rtl">الموضع</th><th scope="col" dir="rtl">المخالفة</th><th scope="col" dir="rtl">البديل المقترح</th></tr></thead><tbody>
 <tr style="--row:0"><th scope="row"><code>docs/demo/checkout.html:1:18:</code></th><td class="bad"><code>ml-4</code></td><td class="fix"><code>ms-4</code></td></tr>
@@ -486,7 +486,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 <div class="setup"><div class="wrap">
 <section id="agents" class="compat">
   <h2>الوكلاء الذين تتوفر لهم تعليمات الإعداد</h2>
-  <div><p>يوثّق ملف README إعداد هذه الأدوات والوكلاء. لا تؤكّد الأدلة المتاحة التثبيت المباشر أو اكتشاف المهارة تلقائيًا (UNVERIFIED).</p>
+  <div><p>يوثّق ملف README إعداد هذه الأدوات والوكلاء. لم يُتحقّق من التثبيت الفعلي أو اكتشاف المهارة داخل هذه التطبيقات.</p>
   <ul class="agent-list"><li><bdi dir="ltr">Claude Code</bdi></li><li><bdi dir="ltr">Codex</bdi></li><li><bdi dir="ltr">Gemini CLI</bdi></li><li><bdi dir="ltr">OpenCode</bdi></li><li><bdi dir="ltr">GitHub Copilot</bdi></li><li><bdi dir="ltr">Antigravity</bdi></li><li><bdi dir="ltr">skills CLI</bdi></li><li><bdi dir="ltr">Claude.ai</bdi></li><li><bdi dir="ltr">ChatGPT / Gemini</bdi></li></ul></div>
 </section>
 <section id="install">
@@ -508,7 +508,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 </div></div>
 <div class="wrap">
 <section id="evidence" class="evidence"><h2>الأدلة</h2><div class="records"><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>نتيجة فحص واجهة الدفع</h3><p>تطابق مخرجات الفحص نتائج مثال الدفع المرفق، كما هو موثّق في الملف docs/demo/rtl-output.txt.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>نطاق HMAC لدى Paymob</h3><p>يوقّع الفاحص المحلي 20 حقلًا بترتيب معجمي ثابت لمسارات المفاتيح. تبقى بقية حقول البيانات خارج نطاق HMAC.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">PARTIAL</span><h3>توقيع Fawry V2</h3><p>يفحص البرنامج المحلي توقيعات SHA-256 وفق ترتيب حقول مأخوذ من مصادر ثانوية. التحقق عبر بيئة الاختبار الرسمية ما زال غير مؤكّد (UNVERIFIED).</p></article></div></section>
-<section id="limits" class="limits"><h2>الحدود</h2><ul class="limit-box"><li>تُجرى الفحوص محليًا. لم تُختبر أي من البوابتين ببيانات تاجر حقيقية. تحقّق من ترتيب حقول Fawry V2 في وثائق التاجر أو بيئة الاختبار، ويمكنك تغييره باستخدام <bdi dir="ltr">--order</bdi>.</li><li>حدّد خريطة حالات Fawry قبل استخدام سجل SQLite المصمّم لـ Paymob. يتجاهل السجل التحديثات ذات الرتبة الأدنى والتحديثات المتعارضة ذات الرتبة نفسها. لا تغيّر عملية capture الفرعية حالة المعاملة الأصلية.</li><li>قد يفوّت فحص RTL بالتعبيرات النمطية بعض المشكلات أو ينبّه إلى شيفرة مقصودة. راجع الأرقام والنص ثنائي الاتجاه وسمتَي dir وlang يدويًا. تتطلّب بدائل Tailwind المنطقية الإصدار 3.3 أو أحدث.</li><li>لا تُغني نتيجة الفحص السليمة عن تدقيق مسار الدفع الكامل. لم تؤكّد أدلة المنتج التثبيت المباشر أو التشغيل على Windows وmacOS أو توافر الاسم. تجنّب استبدال مجلد مهارة موجود.</li></ul></section>
+<section id="limits" class="limits"><h2>الحدود</h2><ul class="limit-box"><li>تُجرى الفحوص محليًا. لم تُختبر أي من البوابتين ببيانات تاجر حقيقية. تحقّق من ترتيب حقول Fawry V2 في وثائق التاجر أو بيئة الاختبار، ويمكنك تغييره باستخدام <bdi dir="ltr">--order</bdi>.</li><li>حدّد خريطة حالات Fawry قبل استخدام سجل SQLite المصمّم لـ Paymob. يتجاهل السجل التحديثات ذات الرتبة الأدنى والتحديثات المتعارضة ذات الرتبة نفسها. لا تغيّر عملية capture الفرعية حالة المعاملة الأصلية.</li><li>قد يفوّت فحص RTL بالتعبيرات النمطية بعض المشكلات أو ينبّه إلى شيفرة مقصودة. راجع الأرقام والنص ثنائي الاتجاه وسمتَي dir وlang يدويًا. تتطلّب بدائل Tailwind المنطقية الإصدار 3.3 أو أحدث.</li><li>لا تُغني نتيجة الفحص السليمة عن تدقيق مسار الدفع الكامل. تنجح الاختبارات على GitHub في أنظمة Ubuntu وWindows وmacOS. لم يُتحقّق من التثبيت الفعلي أو توافر الاسم. تجنّب استبدال مجلد مهارة موجود.</li></ul></section>
 </div>
 
 <section id="community" aria-labelledby="community-heading">

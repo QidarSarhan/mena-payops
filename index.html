@@ -15,8 +15,8 @@
 <meta property="og:description" content="Check Paymob and Fawry webhook signatures locally, adapt a reference payment ledger, and lint Arabic checkout layouts.">
 <meta property="og:url" content="https://qidarsarhan.github.io/mena-payops/">
 <meta property="og:image" content="https://qidarsarhan.github.io/mena-payops/og.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MENA PayOps">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2084%22%20color%3D%22%2307533f%22%20role%3D%22img%22%3E%3Ctitle%3EMENA%20PayOps%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M38%206%2070%2042%2038%2078%206%2042Z%20M14%2033%2038%2060%2062%2033%20M14%2051%2038%2024%2062%2051%22%2F%3E%3Cpath%20d%3D%22M22%2051h8l16-18h8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2251%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2233%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"MENA PayOps","description":"Check Paymob and Fawry webhook signatures locally, adapt a reference payment ledger, and lint Arabic checkout layouts.","url":"https://qidarsarhan.github.io/mena-payops/","programmingLanguage":"Python","inLanguage":"en"}</script>
@@ -478,7 +478,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
     <div class="actions"><a class="button primary" href="#install">Set up your agent</a><a class="button" href="#catch">See the recorded run</a><a class="button" href="#play">Play the 2-minute demo</a></div>
 </div>
 <figure class="ledger" id="catch" aria-labelledby="ledger-title"><div class="ledger-sheet">
-<div class="ledger-title" id="ledger-title"><span class="recorded-dot" aria-hidden="true"></span>Recorded checkout lint</div>
+<div class="ledger-title" id="ledger-title"><span class="recorded-dot" aria-hidden="true"></span>Recorded checkout lint · Run from the repository root</div>
 <pre dir="ltr"><code>python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html</code></pre>
 <table dir="ltr" aria-labelledby="ledger-title"><thead><tr><th scope="col" dir="ltr">Location</th><th scope="col" dir="ltr">Finding</th><th scope="col" dir="ltr">Suggested replacement</th></tr></thead><tbody>
 <tr style="--row:0"><th scope="row"><code>docs/demo/checkout.html:1:18:</code></th><td class="bad"><code>ml-4</code></td><td class="fix"><code>ms-4</code></td></tr>
@@ -495,7 +495,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 <div class="setup"><div class="wrap">
 <section id="agents" class="compat">
   <h2>Documented agents</h2>
-  <div><p>The README documents setup for these agents and tools. Live installation and discovery are UNVERIFIED in the supplied evidence.</p>
+  <div><p>The README documents setup for these agents and tools. Live installation and skill discovery remain unverified.</p>
   <ul class="agent-list"><li><bdi dir="ltr">Claude Code</bdi></li><li><bdi dir="ltr">Codex</bdi></li><li><bdi dir="ltr">Gemini CLI</bdi></li><li><bdi dir="ltr">OpenCode</bdi></li><li><bdi dir="ltr">GitHub Copilot</bdi></li><li><bdi dir="ltr">Antigravity</bdi></li><li><bdi dir="ltr">skills CLI</bdi></li><li><bdi dir="ltr">Claude.ai</bdi></li><li><bdi dir="ltr">ChatGPT / Gemini</bdi></li></ul></div>
 </section>
 <section id="install">
@@ -517,7 +517,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 </div></div>
 <div class="wrap">
 <section id="evidence" class="evidence"><h2>Evidence</h2><div class="records"><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>Recorded checkout lint</h3><p>The lint output reproduces the bundled checkout run from docs/demo/rtl-output.txt.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">DOCUMENTED</span><h3>Paymob HMAC scope</h3><p>The local verifier signs 20 fields in fixed lexicographic key-path order. Other payload fields are outside the HMAC.</p></article><article class="record"><span class="tag" lang="en" dir="ltr">PARTIAL</span><h3>Fawry V2 signature</h3><p>The local verifier checks SHA-256 signatures using a field order from secondary sources. Official sandbox confirmation is UNVERIFIED.</p></article></div></section>
-<section id="limits" class="limits"><h2>Limits</h2><ul class="limit-box"><li>Gateway checks run locally. Neither gateway was tested with real merchant payloads. Confirm Fawry V2 field order with merchant documentation or your sandbox. Use --order to override it.</li><li>Map Fawry states before using the Paymob-oriented SQLite ledger. It skips lower-rank and conflicting equal-rank updates. A child capture leaves its parent state unchanged.</li><li>RTL regex lint can miss issues or flag intentional code. Review numerals, bidi, dir and lang manually. Logical Tailwind replacements require 3.3+.</li><li>A clean run does not audit the full payment flow. Live installation, Windows/macOS execution and name availability are unverified in the product evidence. Avoid overwriting an existing skill folder.</li></ul></section>
+<section id="limits" class="limits"><h2>Limits</h2><ul class="limit-box"><li>Gateway checks run locally. Neither gateway was tested with real merchant payloads. Confirm Fawry V2 field order with merchant documentation or your sandbox. Use --order to override it.</li><li>Map Fawry states before using the Paymob-oriented SQLite ledger. It skips lower-rank and conflicting equal-rank updates. A child capture leaves its parent state unchanged.</li><li>RTL regex lint can miss issues or flag intentional code. Review numerals, bidi, dir and lang manually. Logical Tailwind replacements require 3.3+.</li><li>A clean run does not audit the full payment flow. The tests pass in CI on Ubuntu, Windows and macOS. Live installation and name availability remain unverified. Avoid overwriting an existing skill folder.</li></ul></section>
 </div>
 
 <section id="community" aria-labelledby="community-heading">
