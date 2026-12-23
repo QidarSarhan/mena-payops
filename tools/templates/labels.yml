@@ -1,4 +1,4 @@
-# Label set for @@DISPLAY@@. Add them under Issues > Labels, or with a label-sync tool of your choice.
+# Issue labels for @@DISPLAY@@.
 # Colors are written without the #.
 - name: good first issue
   color: 7057ff

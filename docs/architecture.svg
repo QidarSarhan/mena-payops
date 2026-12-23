@@ -69,7 +69,7 @@
 <text x="792" y="647" font-size="14" font-weight="400" fill="#475569" text-anchor="start">vendors/antigravity/</text>
 <text x="1146" y="647" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="end">Google Antigravity</text>
 <circle cx="60" cy="620" r="7" fill="#0b6e4f"/>
-<text x="78" y="625" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">installed and listed by the real tool in our checks</text>
+<text x="78" y="625" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">repository file layout checks only</text>
 <circle cx="60" cy="650" r="7" fill="#94a3b8"/>
 <text x="78" y="655" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">paths from vendor documentation</text>
 </svg>

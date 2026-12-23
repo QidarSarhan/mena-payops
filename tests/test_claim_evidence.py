@@ -1,4 +1,4 @@
-"""Guard the documented scope of review evidence and repository tests."""
+"""Check the documented scope of the local payment tests."""
 import ast
 import json
 from pathlib import Path

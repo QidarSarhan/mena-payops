@@ -1,4 +1,4 @@
-"""Regression checks for the input boundaries and audit documentation."""
+"""Regression checks for input boundaries, packaging and security documentation."""
 import json
 import os
 from pathlib import Path
@@ -123,19 +123,24 @@ class AuditFixTests(unittest.TestCase):
 
     def test_skill_examples_declare_inputs_and_signing_status(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("from `skills/mena-payops/`", skill)
+        self.assertIn("user's project directory", skill)
+        for name in ("paymob_hmac", "fawry_signature"):
+            self.assertIn(f"/opt/skills/mena-payops/scripts/{name}.py verify", skill)
         self.assertIn("PAYMOB_HMAC_SECRET", skill)
         self.assertIn("FAWRY_SECURE_KEY", skill)
-        self.assertIn('--hmac "$env:HMAC_FROM_QUERY" --payload', skill)
+        self.assertIn('--hmac "$HMAC_FROM_QUERY" --payload callbacks/paymob.json', skill)
+        self.assertIn("set `$HMAC_FROM_QUERY` from `$env:HMAC_FROM_QUERY`", skill)
         self.assertIn("0 after successful verification or signing", skill)
-        demo = "skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html"
+        demo = "/opt/skills/mena-payops/scripts/rtl_lint.py checkout.html"
         self.assertIn(demo, skill)
-        self.assertTrue(all((ROOT / path).is_file() for path in demo.split()))
+        script, page = demo.split()
+        self.assertTrue(Path(script.replace("/opt/skills/mena-payops", str(SKILL))).is_file())
+        self.assertTrue((ROOT / "docs/demo" / page).is_file())
 
     def test_generated_copy_limits_claims_to_local_evidence(self):
         generated = build.generated(build.load_sources(str(ROOT)))
         launch = generated["docs/launch-kit.md"].decode("utf-8")
-        self.assertIn("Launch copy for", launch)
+        self.assertIn("Public repository:", launch)
         self.assertNotIn("Use after the repository is public", launch)
         security = generated["SECURITY.md"].decode("utf-8")
         self.assertIn("checks for known source patterns", security)

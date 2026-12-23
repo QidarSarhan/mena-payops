@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title id="t">MENA PayOps: from problem to value</title>
+<title id="t">MENA PayOps: Check payment callbacks and Arabic layouts</title>
 <desc id="d">Payment handlers need signature checks and duplicate-event guards; stale-event handling is a defensive design, not a verified Paymob or Fawry delivery guarantee. Paymob publishes HMAC guidance and an official skill covering verification and idempotency; Hookdeck also provides verification code. This package combines local verifiers, a reference ledger and RTL lint. mena-payops gives your agent 4 standard-library scripts: Paymob and Fawry signature verifiers, a reference ledger with an outbox, and 13 RTL lint rules.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <rect width="1280" height="670" fill="#ffffff"/>
@@ -18,7 +18,7 @@
 <text x="82" y="417" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">guarantee.</text>
 <rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
-<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. Context</text>
 <text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Paymob publishes HMAC</text>
 <text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">guidance and an official</text>
 <text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">skill covering</text>
@@ -31,7 +31,7 @@
 <text x="377" y="466" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">ledger and RTL lint.</text>
 <rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
-<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. How it works</text>
 <text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">mena-payops gives your</text>
 <text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">agent 4 standard-library</text>
 <text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">scripts: Paymob and</text>
@@ -41,7 +41,7 @@
 <text x="672" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">and 13 RTL lint rules.</text>
 <rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
-<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. Results</text>
 <text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Forged callbacks fail</text>
 <text x="967" y="267" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">closed</text>
 <text x="967" y="292" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Verifiers reject a missing</text>

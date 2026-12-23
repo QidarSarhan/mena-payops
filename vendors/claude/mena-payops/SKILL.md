@@ -26,40 +26,34 @@ Not covered: Tap, Moyasar, ZATCA and Egypt ETA signing. See `references/e-invoic
 1. **Pick the callback kind.** This package covers two Paymob transaction callback shapes: *processed* (server POST, JSON, nested `obj.*`) and *response* (browser GET, flat query params). Both carry `hmac` as a query parameter. Fawry sends a JSON notification with `messageSignature`.
 2. **Verify before any side effects.** Read the secret from an environment variable. Reject with 401 on failure, including conflicting aliases for signed fields. In downstream logic, use the same signed fields and alias resolution as the verifier.
 3. **Make processing idempotent and monotonic.** Derive a state from the payload, then advance the stored state only forward, inside one transaction or row lock. Dedupe on *(transaction id, state)*, not on transaction id alone, because a void or refund legitimately arrives later for the same id. Refunds are separate transactions with a parent: key them by their own id, not as payments. Write an outbox row in the same transaction as each state change. Pattern: `scripts/ledger.py`. This SQLite example is Paymob-oriented: map Fawry states before use, review conflicting equal ranks, and reconcile child capture with its parent (the child does not promote the parent).
-4. **Return 200 fast.** Put slow work (invoicing, emails, fulfilment) on a queue. Design defensively for duplicate delivery; the review did not establish Paymob or Fawry retry schedules or ordering guarantees.
+4. **Return 200 fast.** Put slow work (invoicing, emails, fulfilment) on a queue. Handle duplicate deliveries. Do not assume a retry schedule or delivery order for Paymob or Fawry.
 5. **Reconcile.** As a conservative design recommendation, confirm status with the gateway inquiry API before fulfilment. Check your current merchant documentation for when callbacks or inquiry should authorize fulfilment; this package does not establish that provider policy.
 
 ## Scripts
 
-Run with `python3 -I` so a stray module in the working directory cannot shadow the standard library. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`.
+Stay in the user's project directory and give the full path of `scripts/rtl_lint.py`, so that relative paths point at the user's files. For example, if this file is `/opt/skills/mena-payops/SKILL.md`, lint `checkout.html` with:
+
+```sh
+python3 -I /opt/skills/mena-payops/scripts/rtl_lint.py checkout.html
+```
+
+Use the real location of this file instead of `/opt/skills`. On Windows, replace `python3 -I` with `py -3 -I` and keep the rest. Keep `-I` so a stray module in the working directory cannot shadow the standard library. For the repository demo, copy `docs/demo/checkout.html` to `checkout.html` first.
 
 | Script | Purpose |
 |---|---|
-| `scripts/paymob_hmac.py` | `verify` / `sign` a Paymob callback (HMAC-SHA512, 20 fields in fixed order) |
-| `scripts/fawry_signature.py` | `verify` / `sign` a Fawry Server Notification V2 (plain SHA-256, key appended) |
-| `scripts/ledger.py` | Reference idempotency and ordering guard (SQLite); partial: equal-rank conflicts are treated as stale and a child capture does not promote its parent, see limits.md |
-| `scripts/rtl_lint.py` | Flag physical CSS and Tailwind utilities that break RTL |
+| `/opt/skills/mena-payops/scripts/paymob_hmac.py` | `verify` / `sign` a Paymob callback (HMAC-SHA512, 20 fields in fixed order) |
+| `/opt/skills/mena-payops/scripts/fawry_signature.py` | `verify` / `sign` a Fawry Server Notification V2 (plain SHA-256, key appended) |
+| `/opt/skills/mena-payops/scripts/ledger.py` | Reference idempotency and ordering guard (SQLite); partial: equal-rank conflicts are treated as stale and a child capture does not promote its parent, see limits.md |
+| `/opt/skills/mena-payops/scripts/rtl_lint.py` | Flag physical CSS and Tailwind utilities that break RTL |
 
-Run these signature command templates from `skills/mena-payops/`. Set `PAYMOB_HMAC_SECRET` or `FAWRY_SECURE_KEY` in your environment first. Substitute the callback JSON file and, for Paymob, set `HMAC_FROM_QUERY` from the callback query parameter.
-
-```bash
-python3 -I scripts/paymob_hmac.py verify \
-  --kind processed --hmac "$HMAC_FROM_QUERY" --payload /path/to/paymob.json
-
-python3 -I scripts/fawry_signature.py verify --payload /path/to/fawry.json
-```
-
-In PowerShell, use the same working directory and set `PAYMOB_HMAC_SECRET` and `HMAC_FROM_QUERY` in the environment before running:
-
-```powershell
-py -3 -I scripts/paymob_hmac.py verify --kind processed --hmac "$env:HMAC_FROM_QUERY" --payload 'C:\path\to\paymob.json'
-```
-
-From the repository root, run the bundled RTL demo:
+Set `PAYMOB_HMAC_SECRET` or `FAWRY_SECURE_KEY` in the environment first. For Paymob, set `HMAC_FROM_QUERY` from the callback query parameter. Substitute the selected callback file.
 
 ```bash
-python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
+python3 -I /opt/skills/mena-payops/scripts/paymob_hmac.py verify --kind processed --hmac "$HMAC_FROM_QUERY" --payload callbacks/paymob.json
+python3 -I /opt/skills/mena-payops/scripts/fawry_signature.py verify --payload callbacks/fawry.json
 ```
+
+In PowerShell, set `$HMAC_FROM_QUERY` from `$env:HMAC_FROM_QUERY` if the value is stored in the environment.
 
 The signature tools read secrets from the environment. They exit with 0 after successful verification or signing, 1 for invalid signatures or payloads (including payloads larger than 1 MiB), and 2 for usage or configuration errors. The RTL linter exits with 0 for a clean scan, 1 for findings, and 2 for usage errors, oversized sources (over 1 MiB per file), or paths that escape the input directory.
 
@@ -70,7 +64,7 @@ The signature tools read secrets from the environment. They exit with 0 after su
 - Verify against the **raw values received**. Do not re-serialize, round, or re-format amounts before signing, except for the local Fawry verifier's two-decimal formatting (see `references/fawry.md`; official confirmation remains unavailable).
 - Only the 20 Paymob fields are covered by the HMAC. Every other field in the body (for example refund amounts) is unauthenticated input.
 - Never log the secret, the `hmac`, or full card-related fields.
-- Keep the HMAC secret per environment. Test and live integrations use different integration IDs. Separate HMAC secrets where supported as a security practice; the reviewed provider documentation does not establish secret separation.
+- Keep the HMAC secret per environment. Test and live integrations use different integration IDs. Use separate HMAC secrets where supported. Confirm how your provider assigns secrets to each environment.
 - Do not call tax authorities (ZATCA, ETA) inside the webhook request. Record an outbox row in the same transaction as the state change and let a worker submit it.
 - Signature checks do not enforce a replay window: deduplicate callbacks yourself (the reference ledger does) and check `created_at` age; Fawry V2 notifications carry no signed timestamp.
 

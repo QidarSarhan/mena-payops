@@ -1,4 +1,4 @@
-"""Regression coverage for the MENA PayOps README review fixes."""
+"""Check the generated MENA PayOps README in both languages."""
 import os
 import re
 import sys

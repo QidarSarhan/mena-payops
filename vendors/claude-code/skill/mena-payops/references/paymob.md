@@ -53,7 +53,7 @@ A refund creates its own transaction: it has its own `id`, `has_parent_transacti
 
 - Never treat a callback with a parent as a new payment. Record it as a child operation keyed by its **own** id (`Ledger.handle` does this); a parent relationship alone does not identify a refund, since void and capture may also be child operations.
 - A second partial refund repeats the parent's *(id, refunded)* pair but has a new child id, so the child id is what tells partial refunds apart.
-- The reviewed Paymob void documentation shows a child transaction with its own id and `parent_transaction`, plus a separate parent callback with `is_voided` true. This is one documentation example, not a sandbox test: capture a void callback in your sandbox before relying on it. `Ledger.handle` treats anything with a parent as a child operation and anything without one as a state change of that id.
+- The Paymob void example shows a child transaction with its own id and `parent_transaction`, plus a separate parent callback with `is_voided` true. This is one documentation example, not a sandbox test: capture a void callback in your sandbox before relying on it. `Ledger.handle` treats anything with a parent as a child operation and anything without one as a state change of that id.
 - Other callback `type` values exist (for example `TOKEN` for saved-card tokens). They are not transaction callbacks: do not run them through the transaction state logic or this HMAC.
 
 Dedupe parents on *(id, derived state)* and write the outbox row in the same transaction as the change. The reference ledger orders states by fixed ranks, rejecting conflicting equal ranks as stale. A child capture does not promote its parent from authorized to paid; reconcile the parent separately.

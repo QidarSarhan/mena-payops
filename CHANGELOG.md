@@ -18,4 +18,4 @@ Initial tagged version.
 - One folder per AI tool in `vendors/`: Claude.ai, Claude Code, ChatGPT, Codex, Gemini, Gemini CLI, OpenCode, GitHub Copilot, skills CLI, Antigravity.
 - Windows invocation guidance (`py -3`) and console-safe output.
 - Added release bundle generation with SHA256SUMS.
-- Hardened after an independent review: refunds are tracked as child operations by their own id, the reference ledger writes an outbox row in the same transaction as each state change, Fawry verification rejects missing fields and amounts that would change when rounded, and both verifiers return a clean error for unencodable text.
+- Refunds are tracked as child operations by their own id, the reference ledger writes an outbox row in the same transaction as each state change, Fawry verification rejects missing fields and amounts that would change when rounded, and both verifiers return a clean error for unencodable text.

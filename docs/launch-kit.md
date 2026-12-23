@@ -1,20 +1,20 @@
-# Launch kit (generated)
+# Example posts
 
-Launch copy for `QidarSarhan/mena-payops`. Product facts come from `product.json`.
+Public repository: `QidarSarhan/mena-payops`
 
-## One-line tagline
+## Short description
 
 Paymob and Fawry webhook checks plus Arabic RTL lint
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: MENA PayOps - Paymob and Fawry webhook checks plus Arabic RTL lint
 
-## X / short post (under 280 characters)
+## Short post
 
 MENA PayOps: Paymob and Fawry webhook checks plus Arabic RTL lint Open source, Apache-2.0. github.com/QidarSarhan/mena-payops
 
-## LinkedIn post (English)
+## English overview
 
 Payment handlers need signature checks and duplicate-event guards; stale-event handling is a defensive design, not a verified Paymob or Fawry delivery guarantee.
 
@@ -26,7 +26,7 @@ Facts: 4 standard-library scripts; 13 RTL lint rules; 0 runtime dependencies. Ap
 
 github.com/QidarSarhan/mena-payops
 
-## منشور بالعربية
+## نبذة بالعربية
 
 تحتاج معالجات الدفع إلى فحص التوقيع ومنع التكرار؛ التعامل مع الأحداث القديمة تصميم احترازي وليس ضمانًا موثّقًا لتسليم Paymob أو Fawry.
 
@@ -38,14 +38,12 @@ github.com/QidarSarhan/mena-payops
 
 github.com/QidarSarhan/mena-payops
 
-## Talking points
+## What you can check
 
 - **Forged callbacks fail closed**: Verifiers reject a missing secret, a missing required field or a malformed signature.
 - **Reference duplicate-event guard**: The Paymob-oriented reference ledger dedupes operations and ignores lower-rank updates and conflicting equal-rank updates as stale. Adapt state mappings for Fawry.
 - **Physical RTL layout checks**: 13 regex rules flag selected physical CSS and Tailwind utilities; numerals and bidi need manual review.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/mena-payops/SKILL.md)

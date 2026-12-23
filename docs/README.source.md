@@ -19,17 +19,17 @@
 
 ![MENA PayOps animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Check payment callbacks and Arabic layouts
 
-![Problem, gap, solution, value: MENA PayOps](docs/story.svg)
+![Check payment callbacks and Arabic layouts: MENA PayOps](docs/story.svg)
 
 **The problem.** Payment handlers need signature checks and duplicate-event guards; stale-event handling is a defensive design, not a verified Paymob or Fawry delivery guarantee.
 
-**The gap.** Paymob publishes HMAC guidance and an official skill covering verification and idempotency; Hookdeck also provides verification code. This package combines local verifiers, a reference ledger and RTL lint.
+**Context.** Paymob publishes HMAC guidance and an official skill covering verification and idempotency; Hookdeck also provides verification code. This package combines local verifiers, a reference ledger and RTL lint.
 
-**The solution.** mena-payops gives your agent 4 standard-library scripts: Paymob and Fawry signature verifiers, a reference ledger with an outbox, and 13 RTL lint rules.
+**How it works.** mena-payops gives your agent 4 standard-library scripts: Paymob and Fawry signature verifiers, a reference ledger with an outbox, and 13 RTL lint rules.
 
-**The value:**
+**Results:**
 
 - **Forged callbacks fail closed.** Verifiers reject a missing secret, a missing field or a malformed signature.
 - **Reference duplicate-event guard.** The Paymob-oriented reference ledger dedupes operations and ignores lower-rank updates and conflicting equal-rank updates as stale. Adapt state mappings for Fawry.
@@ -57,7 +57,7 @@ docs/demo/checkout.html:2:35: float: left -> float: inline-start
 
 The skill recommends verification before side effects, constant-time signature comparison and failure when the secret is missing. Its Paymob-oriented reference ledger dedupes by operation and state rank; refund and void child operations use their own IDs. Adapt mappings for Fawry and reconcile capture with the parent transaction.
 
-**Status** [v0.1.1](https://github.com/QidarSarhan/mena-payops/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+**Status** [v0.1.1](https://github.com/QidarSarhan/mena-payops/releases). See the [changelog](CHANGELOG.md).
 
 ## Verified
 
@@ -81,7 +81,7 @@ python3 -I skills/mena-payops/scripts/rtl_lint.py docs/demo/checkout.html
 
 Expect the output shown above from `docs/demo/rtl-output.txt`, ending with `4 finding(s)`.
 
-## Launch information
+## Package details
 
 ### Identifiers
 
@@ -125,7 +125,7 @@ Bundles (`mena-payops-skill.zip`, `mena-payops-claude-plugin.zip`, `mena-payops-
 
 ## How it differs from other MENA payment skills
 
-Documentation-only comparison (review dated 2026-11-14): Paymob's official skill covers HMAC verification and idempotency, and Hookdeck provides Paymob verification code. This package combines local Paymob/Fawry verifiers, a reference ledger and RTL lint. It does not call any gateway.
+Documentation-only comparison as of 2026-11-14. Paymob's official skill covers HMAC verification and idempotency, and Hookdeck provides Paymob verification code. This package combines local Paymob/Fawry verifiers, a reference ledger and RTL lint. It does not call any gateway.
 
 ## Known limits
 
@@ -147,7 +147,7 @@ python3 -I tools/build.py --check
 python3 -I tools/build.py --dist
 ```
 
-Python 3.8 or later, standard library only, no network access. See Verified for the CI matrix and the [limits reference](skills/mena-payops/references/limits.md) for earlier local runs.
+Python 3.8 or later, standard library only, no network access. See Verified for the CI matrix and the [limits reference](skills/mena-payops/references/limits.md) for the scope of the local tests.
 
 ## License
 

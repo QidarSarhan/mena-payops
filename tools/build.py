@@ -301,7 +301,7 @@ def gen_chat_prompt(src):
 #   extension Gemini CLI extension tree
 #   chat      chat-prompt.md (+ the skill folder to upload where the chat can run code)
 #   none      nothing to copy
-# `status`: "tested" = tested locally against vendor documentation; live registry installation
+# "tested" covers the repository file layout. Check discovery in the client.
 # Vendor status labels describe the scope of the repository layout checks.
 VENDORS = [
     {"dir": "cursor", "title": "Cursor", "layout": "skill", "status": "docs",
@@ -519,7 +519,7 @@ def gen_architecture_svg(src):
         o += _text(792, y + 27, "vendors/%s/" % [v["dir"] for v in VENDORS][i], 14, 400, MUTED)
         o += _text(1146, y + 27, title, 14.5, 600, INK, "end")
     o += '<circle cx="60" cy="620" r="7" fill="%s"/>\n' % GREEN
-    o += _text(78, 625, "installed and listed by the real tool in our checks", 14.5, 400, MUTED)
+    o += _text(78, 625, "repository file layout checks only", 14.5, 400, MUTED)
     o += '<circle cx="60" cy="650" r="7" fill="%s"/>\n' % GREY
     o += _text(78, 655, "paths from vendor documentation", 14.5, 400, MUTED)
     return o + "</svg>\n"
@@ -659,10 +659,10 @@ def gen_story_svg(src, lang="en"):
     p = src["product"]
     rtl = lang == "ar"
     st = p["story_ar"] if rtl else p["story"]
-    labels = ("المشكلة", "الفجوة", "الحل", "القيمة") if rtl else ("The problem", "The gap", "The solution", "The value")
+    labels = ("المشكلة", "السياق", "طريقة العمل", "النتائج") if rtl else ("The problem", "Context", "How it works", "Results")
     colors = ("#b91c1c", "#b45309", BLUE, GREEN)
     w, h = 1280, 670
-    title = ("%s: من المشكلة إلى القيمة" if rtl else "%s: from problem to value") % p["display_name"]
+    title = ("%s: فحص إشعارات الدفع وتخطيط الواجهات العربية" if rtl else "%s: Check payment callbacks and Arabic layouts") % p["display_name"]
     o = _svg_open(w, h, title, " ".join([st["problem"], st["gap"], st["solution"]]))
     o += _rt(1220 if rtl else 60, 84, p["display_name"], 48, 800, INK, rtl)
     o += _rt(1220 if rtl else 60, 124, p["short_description"], 22, 400, MUTED, rtl)
@@ -742,51 +742,18 @@ def gen_hero_svg(src):
 
 
 def gen_seo_md(src):
-    p = src["product"]
-    n = src["name"]
-    topics = seo_topics(src)
-    return """# Search and discovery checklist (generated)
+    return """# Repository description
 
-Nobody can promise a search ranking. These are the levers that are in your hands, in order of effect.
-
-## 1. Repository settings (set once on GitHub)
-
-- **Description** (%d of 350 characters):
-
-```text
 %s
-```
 
-- **Topics** (%d of 20, copy them into Settings > Topics):
+## Topics
 
-```text
 %s
-```
 
-- **Social preview**: upload `docs/social-preview.png` under Settings > Social preview.
-- **Website**: link to the release page until a site exists.
+## Documentation
 
-## 2. What the README already does for search
-
-- The first heading is the product name, and the first paragraph says what it does in plain words (a test checks this).
-- Keep the words people search for in headings and in the first paragraph: %s.
-- Both languages exist (`README.md`, `README.ar.md`) and link to each other, so Arabic searches find a real Arabic page.
-- Images carry descriptive alt text, and the story is also written as plain text next to the picture, so it is indexed and readable by screen readers.
-
-## 3. After publishing
-
-- Tag a release with notes that name the problem solved, not only the version number.
-- Add the project to lists that fit it (awesome lists for agent skills, the skills.sh directory) through their own contribution process.
-- Answer every issue within a day for the first month. Responsiveness is visible in the repository.
-- Write one honest post that shows a real gate or script output (see `docs/launch-kit.md`).
-
-## 4. What to avoid
-
-- Keyword stuffing in the README or topics. Only real topics.
-- Claims you cannot reproduce. Every number in the docs comes from `product.json` and is checked by a test.
-- Buying stars or traffic. It violates the rules of the platforms and the trust of the people you want.
-""" % (len(seo_description(src)), seo_description(src), len(topics), ", ".join(topics),
-       ", ".join(p["keywords"][:6]))
+[English](../README.md) · [العربية](../README.ar.md) · [Installation](../vendors/README.md)
+""" % (seo_description(src), ", ".join(seo_topics(src)))
 
 
 def gen_launch_md(src):
@@ -795,23 +762,23 @@ def gen_launch_md(src):
     st, ar = p["story"], p["story_ar"]
     facts = "; ".join("%d %s" % (f["value"], f["label"]) for f in p["facts"].values())
     repo = p["repo"]
-    return """# Launch kit (generated)
+    return """# Example posts
 
-Launch copy for `%(repo)s`. Product facts come from `product.json`.
+Public repository: `%(repo)s`
 
-## One-line tagline
+## Short description
 
 %(short)s
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 %(hn)s
 
-## X / short post (under 280 characters)
+## Short post
 
 %(x)s
 
-## LinkedIn post (English)
+## English overview
 
 %(problem)s
 
@@ -823,7 +790,7 @@ Facts: %(facts)s. Apache-2.0, open source.
 
 github.com/%(repo)s
 
-## منشور بالعربية
+## نبذة بالعربية
 
 %(ap)s
 
@@ -835,17 +802,15 @@ github.com/%(repo)s
 
 github.com/%(repo)s
 
-## Talking points
+## What you can check
 
 %(vals)s
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/%(skill)s/SKILL.md)
 """ % {
-        "repo": repo, "short": p["short_description"], "n": n, "facts": facts,
+        "repo": repo, "skill": p["name"], "short": p["short_description"], "n": n, "facts": facts,
         "hn": ("Show HN: %s - %s" % (n, p["short_description"]))[:80],
         "x": ("%s: %s Open source, Apache-2.0. github.com/%s" % (n, p["short_description"].rstrip("."), repo))[:280],
         "problem": st["problem"], "gap": st["gap"], "solution": st["solution"],
@@ -858,8 +823,8 @@ def gen_story_block(src, lang):
     p = src["product"]
     rtl = lang == "ar"
     st = p["story_ar"] if rtl else p["story"]
-    heads = ("المشكلة والفجوة والحل والقيمة", "المشكلة", "الفجوة", "الحل", "القيمة", "الخلاصة") if rtl else (
-        "Problem, gap, solution, value", "The problem", "The gap", "The solution", "The value", "In short")
+    heads = ("فحص إشعارات الدفع وتخطيط الواجهات العربية", "المشكلة", "السياق", "طريقة العمل", "النتائج", "الخلاصة") if rtl else (
+        "Check payment callbacks and Arabic layouts", "The problem", "Context", "How it works", "Results", "In short")
     alt = ("%s: رسم متحرك للمراحل" if rtl else "%s animated overview") % p["display_name"]
     img = "docs/story.ar.svg" if rtl else "docs/story.svg"
     lines = [STORY_START, "", "![%s](docs/hero-animated.svg)" % alt, "", "## " + heads[0], "",
